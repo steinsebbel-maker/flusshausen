@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Flusshausen</title>
-<meta name="claude:search" content="Entspanntes 3D-Bauspiel ohne Ziele: Fachwerkhäuser, Kathedrale, Burg, Schreinerei, Sägewerk, Steinbruch, Flüsse, Brücken, Berge und Wälder mit dem Finger auf eine Insel setzen. Tageszeit, Regen und Schnee, Königreiche mit Armeen und Schlachten, Händler, Spaziergang, Rückgängig, Speicherplätze und Stadt-Code. Cozy city builder, Sandbox, Städtebau-Spiel, ähnlich wie Townscaper.">
+<meta name="claude:search" content="Entspanntes 3D-Bauspiel ohne Ziele: Fachwerkhäuser, Kathedrale, Burg, Werkstätten, Flüsse, Berge und Wälder mit dem Finger auf eine Insel setzen. Tageszeit, Regen und Schnee, Königreiche mit Armeen und Schlachten, Händler, Spaziergang, Rückgängig, Speicherplätze und Stadt-Code. Dazu eine Siedler-Insel, auf der ein Dorf selbstständig wächst. Cozy city builder, Sandbox, Städtebau-Spiel, ähnlich wie Townscaper.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
@@ -64,6 +64,18 @@ body.geht #stick,body.geht #raus{display:block}body.geht #auge{display:none}body
 #tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;flex:1}#tabs button{flex:none}
 #kopf #gross{flex:none;background:#3f2615;padding:0 10px;font-size:14px}
 @media(pointer:coarse){#nah,#fern{display:none}}
+#zuinsel{position:fixed;left:12px;top:calc(126px + env(safe-area-inset-top,0px));box-shadow:0 3px 10px #0004;background:#3f6b4a}
+.nsied,#sunten,#waren,#skarte{display:none}body.siedler .nfrei,body.siedler #unten,body.siedler #idee,body.siedler #undo,body.siedler #redo,body.siedler #zuinsel,body.schau #zuinsel,body.krieg #zuinsel{display:none}
+body.siedler .g2.nsied{display:grid}body.siedler p.nsied,body.siedler ul.nsied{display:block}
+#sunten{position:fixed;left:0;right:0;bottom:0;background:var(--holz);color:#fbe9c9;box-shadow:inset 0 3px 0 #80563a,0 -4px 18px #0003;padding:6px 10px calc(10px + env(safe-area-inset-bottom,0px))}body.siedler:not(.schau) #sunten{display:block}
+#stabs{display:flex;gap:4px;max-width:900px;margin:auto}#stabs button{height:44px;padding:0 11px;border-radius:9px;font-weight:700;font-size:15px;color:#f3dfbd}#stabs button[aria-pressed=true]{background:var(--holz2);color:#fff}#stabs .tp{margin-left:auto;background:#3f2615;min-width:52px}
+#sinh{max-width:900px;margin:4px auto 0;min-height:132px}#sinh p{margin:4px 0 8px;font-size:15px;line-height:1.35}#sinh ul{margin:0;padding-left:18px;font-size:14px;color:#e6cfa8}
+.kr{display:flex;gap:8px;flex-wrap:wrap}#sinh .kn{background:var(--papier);color:var(--ink)}#sinh .kn:disabled{opacity:.55}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}.sw button{height:44px;border-radius:9px;background:var(--holz2);display:flex;justify-content:space-between;align-items:center;padding:0 12px;font-size:15px}.sw .l0{opacity:.65}.sw .l2{background:#e0a73a;color:var(--ink)}
+.sb{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}.sb .w{width:88px;height:104px;font-size:13px;padding-bottom:6px}.sb small{font-size:13px;font-weight:500;opacity:.85}.sb .w:disabled{opacity:.45}
+.balk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin:6px 0 10px}.balk i{height:12px;border-radius:6px;background:#2c1a0e;overflow:hidden;display:block}.balk u{display:block;height:100%}
+#waren{position:fixed;left:12px;right:68px;top:calc(64px + env(safe-area-inset-top,0px));flex-wrap:wrap;gap:4px}body.siedler:not(.schau) #waren{display:flex}#waren span{background:#fbf0d9ee;border-radius:8px;padding:3px 8px;font-size:13px;display:flex;align-items:center;gap:5px;box-shadow:0 1px 5px #0002}#waren i{width:11px;height:11px;border-radius:3px;border:1px solid #0004}
+#skarte{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(216px + env(safe-area-inset-bottom,0px));width:min(430px,calc(100vw - 24px));background:var(--papier);border-radius:14px;box-shadow:0 2px 0 #b99a6b,0 8px 26px #0005;padding:12px 46px 12px 14px;font-size:15px}#skarte b{font-size:17px}#skarte p{margin:3px 0 9px}#skarte .xx{position:absolute;right:4px;top:4px;width:44px;height:44px;font-size:24px}body.schau #skarte{display:none!important}body.siedler #hinweis{bottom:auto;top:calc(168px + env(safe-area-inset-top,0px))}@media(max-width:700px){.sw button:last-child{grid-column:1/-1}}
 dialog{border:0;border-radius:16px;background:var(--papier);color:var(--ink);width:min(460px,calc(100vw - 24px));max-height:86vh;overflow-y:auto;padding:18px;box-shadow:0 12px 50px #0006}
 dialog::backdrop{background:#1f130a80}
 dialog h2{font:600 28px/1 "Grenze Gotisch",Georgia,serif;margin:0 0 4px}
@@ -103,6 +115,10 @@ textarea{width:100%;height:64px;font:16px/1.3 monospace;border:2px solid #cbb080
   <button class="rund" id="fern" aria-label="Weiter weg"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
 </div>
 <div id="front"></div>
+<button id="zuinsel" class="kn">Zur Siedler-Insel</button>
+<div id="waren"></div>
+<div id="skarte" role="status"></div>
+<div id="sunten"><div id="stabs"></div><div id="sinh"></div></div>
 <div id="stick" aria-hidden="true"><i></i></div><button id="raus" class="kn">Weiterbauen</button>
 <div id="hinweis" role="status">Die Welt wird gebaut …</div>
 <div id="unten">
@@ -113,14 +129,15 @@ textarea{width:100%;height:64px;font:16px/1.3 monospace;border:2px solid #cbb080
 <dialog id="dlg" aria-labelledby="dt">
   <h2 id="dt">Bauplatz</h2>
   <p>Deine Stadt wird automatisch in diesem Browser gespeichert.</p>
-  <h3>Neue Landschaft</h3><div class="g2" id="vorl"></div>
+  <h3>Siedler-Insel</h3><p class="nfrei">Setz Siedler auf eine Insel. Sie bauen von selbst, du lenkst von oben. Deine freie Stadt bleibt gespeichert.</p><p class="nsied">Deine Siedler bauen selbstständig und arbeiten auch weiter, wenn du weg bist (bis zu 20 Minuten).</p><div class="g2 nsied"><button class="kn" id="sfrei">Zum freien Bauen</button><button class="kn hell" id="sneu">Neue Insel</button></div>
+  <div class="nfrei"><h3>Neue Landschaft</h3><div class="g2" id="vorl"></div>
   <h3>Speicherplätze</h3><div id="plaetze"></div>
   <h3>Stadt-Code</h3>
   <p>Damit nimmst du deine Stadt auf ein anderes Gerät mit oder sicherst sie.</p>
   <textarea id="code" aria-label="Stadt-Code" spellcheck="false" placeholder="Code hier einfügen"></textarea>
   <div class="g2"><button class="kn" id="kopie">Code kopieren</button><button class="kn hell" id="laden">Code laden</button></div>
-  <h3>So geht’s</h3>
-  <ul>
+  </div><h3>So geht’s</h3><ul class="nsied"><li>Siedler oder Gebäude antippen zeigt, was dort passiert.</li><li>Unter „Lenken“ bestimmst du, was wichtig ist.</li><li>Unter „Bauwunsch“ suchst du ein Gebäude aus und tippst auf den Platz.</li><li>Ziehen verschiebt die Insel, zwei Finger drehen und zoomen.</li></ul>
+  <ul class="nfrei">
     <li>Tippen baut, ziehen malt ganze Reihen.</li>
     <li>Zwei Finger verschieben, drehen und zoomen. Am PC: rechte Maustaste und Mausrad.</li>
     <li>Nochmal auf Haus, Turm oder Mauer tippen: ein Stück höher.</li>
@@ -143,7 +160,7 @@ textarea{width:100%;height:64px;font:16px/1.3 monospace;border:2px solid #cbb080
 const $=id=>document.getElementById(id);
 const N=48,M=N*N,HS=.5,WY=.2,F=.55;
 const HAUS=1,MAUER=2,TURM=3,BAUM=4,TANNE=5,FLOSS=6,BOOT=7,BRUECKE=8,ZAUN=9,LATERNE=10,KIRCHE=11,MUEHLE=12,BRUNNEN=13,SCHAF=14,FELS=15,BLUMEN=16,HOLZ=17,SCHREIN=18,SAEGE=19,BRUCH=20,METZ=21,SCHMIEDE=22,BAECK=23,PALAS=24,FAHNE=25,KATA=26,ZELT=27,FEUER=28,FASS=29,PUPPE=30,STAND=31,KUH=32,HUHN=33,ENTE=34,BALLON=35,TEIL=36,
-  SOLDAT=37,BOGEN=38,REITER=39,BALLISTE=40,RAMME=41,BTURM=42,KANONE=43,KRIEGSS=44,DRACHEN=45,KOGGE=46,GASTHAUS=47,RATHAUS=48,SCHEUNE=49,LEUCHT=50,KASERNE=51,KARREN=52,KONTOR=53,TUCH=54,FISCHH=55,SPIESS=56;
+  SOLDAT=37,BOGEN=38,REITER=39,BALLISTE=40,RAMME=41,BTURM=42,KANONE=43,KRIEGSS=44,DRACHEN=45,KOGGE=46,GASTHAUS=47,RATHAUS=48,SCHEUNE=49,LEUCHT=50,KASERNE=51,KARREN=52,KONTOR=53,TUCH=54,FISCHH=55,SPIESS=56,HOLZF=57,FOERST=58,FISCHER=59,BAUST=60,BERGW=61,SETZL=62,HAUPT=63;
 const RF=['#d8cdb4','#c5372c','#2f62b0','#e3a81f','#3b8a4c'],RN=['Neutral','Rot','Blau','Gold','Grün'];
 const SCHIFF=[KRIEGSS,DRACHEN,KOGGE],TRUPPE=[SOLDAT,SPIESS,BOGEN,REITER,KATA,BALLISTE,RAMME,BTURM,KANONE,KRIEGSS,DRACHEN],MITREICH=[...TRUPPE,MAUER,TURM,PALAS,FAHNE,ZELT,KASERNE];
 let winter=false;const weiss=[.95,.97,.99],mix=(k,f)=>{if(!winter)return k;k=typeof k=='string'?rgb(k):k;return k.map((v,i)=>v+(weiss[i]-v)*f)};
@@ -234,7 +251,8 @@ function gelaende(b,x,z){
       if(d[0])pl(d[0]>0?.32:-.5,d[0]>0?.5:-.32,-.32,.32,s[0]);else pl(-.32,.32,d[1]>0?.32:-.5,d[1]>0?.5:-.32,s[0]);
       if(wegig(x+d[0],z+d[1])&&basis(x+d[0],z+d[1])-y==HS)for(let t=0;t<4;t++){const w=.12*(4-t),m=.5-w/2;b.box(d[0]*m,y,d[1]*m,d[0]?w:.6,.125*(t+1),d[0]?.6:w,'#c3b8a2','#d9cfba')}});
     if(!pfl)for(let i=0;i<9;i++){const u=hash(x,z,i+20)*.5-.25,v=hash(x,z,i+30)*.5-.25;b.quad([u-.05,yy+.006,v-.04],[u-.05,yy+.006,v+.04],[u+.06,yy+.006,v+.04],[u+.06,yy+.006,v-.04],s[1+i%2])}}
-  if(g==3){const c=['#e8bf45','#79a83e','#a583c4'][Math.floor(hash(x>>2,z>>2,4)*3)];for(let i=0;i<4;i++)b.box(-.36+i*.24,y,0,.13,.13+hash(x,z,i)*.05,.92,sh(c,.9),c)}
+  if(g==3&&!o&&(get('R',x,z)==1||get('R',x,z)==2)){const f=get('R',x,z);for(let i=0;i<4;i++){b.box(-.36+i*.24,y,0,.13,.035,.92,'#8a6238');for(let j=0;j<5;j++)b.box(-.36+i*.24,y+.03,-.36+j*.18,.05,f==1?.05:.12,.05,f==1?'#7fb04a':'#9ab84c')}}
+  else if(g==3){const c=['#e8bf45','#79a83e','#a583c4'][Math.floor(hash(x>>2,z>>2,4)*3)];for(let i=0;i<4;i++)b.box(-.36+i*.24,y,0,.13,.13+hash(x,z,i)*.05,.92,sh(c,.9),c)}
 }
 
 function haus(b,g,x,z){
@@ -366,6 +384,15 @@ function neubauten(b,g,l,x,z,o,X,Y,Z){
   if(TRUPPE.includes(o)){b.at(X,Y,Z,[Math.PI,Math.PI/2,0,-Math.PI/2][get('C',x,z)%4]);return einheit(b,o,get('R',x,z),4)}
   const a=drehung(x,z);b.at(X,Y,Z,a);g.at(X,Y,Z,a);
   const fach=(w,h0,h,d,zz,c)=>{b.box(0,h0,zz,w,h,d,c);const f=zz+d/2+.006,q=(u0,u1,y0,y1)=>b.quad([u0,y0,f],[u1,y0,f],[u1,y1,f],[u0,y1,f],'#6a4328');q(-w/2,w/2,h0,h0+.05);q(-w/2,w/2,h0+h-.05,h0+h);for(const u of[-w/2,-w/6,w/6,w/2-.045])q(u,u+.045,h0,h0+h)};
+  if(o==HAUPT&&get('V',x,z)>2)o=RATHAUS;
+  if(o==HOLZF){b.box(-.08,0,-.12,.62,.42,.5,'#a87c4e');for(let i=0;i<4;i++)for(const w of[-.375,.135])b.box(-.08,.03+i*.1,w,.68,.07,.03,i%2?'#7a5535':'#8d6643');b.dach(-.42,.26,-.4,.16,.42,.32,'x','#5f7a42','#8d6643');b.box(-.2,0,.15,.18,.32,.02,hd);fenster(g,.02,.16,.16,.32,.156);for(let j=0;j<3;j++)for(let i=0;i<3-j;i++)b.cyl(.36,.02+j*.1,-.3+i*.13+j*.06,.055,.055,.09,6,j%2?'#7a5535':'#8d6643');b.cyl(.28,0,.32,.1,.1,.14,8,hz);b.box(.28,.14,.32,.02,.2,.02,'#7a5535');b.box(.31,.29,.32,.1,.06,.02,'#aab2ba')}
+  if(o==FOERST){b.box(0,0,-.1,.66,.44,.52,'#efe0c0');for(const u of[-.33,0,.31])b.quad([u,0,.166],[u+.04,0,.166],[u+.04,.44,.166],[u,.44,.166],hd);b.dach(-.39,.39,-.41,.21,.44,.36,'x','#4c6b3c','#efe0c0');b.box(-.16,0,.17,.17,.32,.02,'#3f5a34');fenster(g,.08,.24,.17,.33,.176);for(const[u,w]of[[-.32,.36],[.02,.4],[.32,.36]]){b.box(u,0,w,.12,.07,.1,hz);b.cyl(u,.07,w,.08,0,.22,6,'#4f8a4c')}b.box(0,.6,.2,.2,.03,.03,'#e8dcc0');for(const e of[-.09,.09])b.box(e,.6,.2,.03,.12,.03,'#e8dcc0')}
+  if(o==FISCHER){b.box(-.06,0,-.12,.62,.42,.48,'#7f9db0');for(let i=0;i<5;i++)b.quad([-.36+i*.13,0,.124],[-.345+i*.13,0,.124],[-.345+i*.13,.42,.124],[-.36+i*.13,.42,.124],'#587587');b.dach(-.42,.3,-.41,.17,.42,.32,'x','#c9a45c','#7f9db0');b.box(-.18,0,.13,.17,.32,.02,hd);fenster(g,.03,.17,.17,.32,.136);for(const u of[.02,.42])b.box(u,0,.38,.03,.5,.03,hd);b.box(.22,.44,.38,.44,.02,.02,hz);for(const u of[.08,.17,.26,.35])b.quad([u,.43,.385],[u+.045,.43,.385],[u+.035,.25,.385],[u+.01,.25,.385],'#a9bcc8');b.cyl(-.3,0,.36,.09,.1,.16,8,hz)}
+  if(o==BERGW){for(const[u,w,R,h]of[[-.2,-.22,.3,.75],[.2,-.24,.32,.9],[0,-.1,.32,.62]])b.cyl(u,0,w,R,R*.35,h,7,sh('#8f8b80',.85+h*.2));b.quad([-.15,0,.215],[.15,0,.215],[.15,.36,.2],[-.15,.36,.2],'#15110e');for(const u of[-.17,.17])b.box(u,0,.23,.06,.4,.07,hz);b.box(0,.38,.23,.44,.07,.08,hd);for(const u of[-.07,.07])b.box(u,0,.34,.02,.02,.3,'#55585e');b.box(.02,.05,.38,.2,.13,.16,'#6d5a48');b.box(.02,.16,.38,.15,.06,.11,'#6b7078');g.box(.25,.26,.27,.05,.08,.05,'#ffffff')}
+  if(o==BAUST){const v=get('V',x,z)||1;b.box(0,0,0,.82,.05,.82,'#a58a62');for(const u of[-.38,.38])for(const w of[-.38,.38])b.box(u,0,w,.04,.3+v*.2,.04,hz);if(v>1){b.box(0,.05,0,.66,.1,.66,'#b9b2a3')}if(v>2){for(const u of[-.3,0,.3])for(const w of[-.3,.3])b.box(u,.1,w,.05,.5,.05,'#d9a566');b.box(0,.58,-.3,.66,.05,.05,'#d9a566');b.box(0,.58,.3,.66,.05,.05,'#d9a566')}if(v>3){b.box(0,.1,0,.6,.46,.56,'#efe0c0');for(const u of[-.3,0,.3]){b.quad([u,.6,-.34],[u+.04,.6,-.34],[u+.04,.9,0],[u,.9,0],'#c98f52');b.quad([u,.6,.34],[u+.04,.6,.34],[u+.04,.9,0],[u,.9,0],'#c98f52')}}b.box(0,.26+v*.1,.4,.8,.03,.1,'#c98f52');for(let i=0;i<3;i++)b.box(.18,.05+i*.04,.2,.34,.03,.12,i%2?'#d9a566':'#e8c48e');b.box(-.22,.05,.22,.14,.1,.12,'#b9b2a3')}
+  if(o==SETZL){b.at(X+(r-.5)*.3,Y,Z+(hash(x,z,12)-.5)*.3);b.cyl(0,0,0,.03,.02,.12,4,'#7a5535');b.cyl(0,.07,0,.12,0,.22,6,mix('#6f9f4c',.45));b.cyl(0,.17,0,.09,0,.18,6,mix('#7fae58',.45))}
+  if(o==HAUPT){if(get('V',x,z)<2){for(const e of[-1,1])b.quad([-.36,0,e*.36-.08],[.36,0,e*.36-.08],[.36,.62,-.08],[-.36,.62,-.08],e>0?'#f3e6c8':'#e3d2ab');b.tri([-.36,0,-.44],[-.36,0,.28],[-.36,.62,-.08],'#d8c496');b.tri([.36,0,-.44],[.36,0,.28],[.36,.62,-.08],'#6b4c31');b.box(0,.62,-.08,.8,.03,.03,hd);b.box(.38,0,.36,.03,1.1,.03,hd);b.quad([.38,1.08,.36],[.38,.84,.36],[.08,.87,.4],[.08,1.05,.4],'#c5372c');for(const[u,w,y]of[[-.3,.38,0],[-.14,.4,0],[-.22,.39,.13]])b.box(u,y,w,.14,.13,.13,'#c98f52','#d9a566');b.cyl(.12,0,.4,.07,.07,.16,8,hz)}
+    else{b.box(0,0,-.06,.86,.46,.7,'#b9b2a3');fach(.92,.46,.46,.76,-.06,'#f6e7c8');b.dach(-.5,.5,-.48,.36,.92,.5,'x','#7a3b2c','#f6e7c8');b.box(-.16,0,.3,.34,.38,.02,hd);for(const u of[-.3,0,.3])fenster(g,u-.07,u+.07,.58,.8,.336);b.box(.24,.0,.38,.26,.16,.16,'#c98f52','#d9a566');b.box(.24,.16,.38,.16,.13,.13,'#b88a5a');b.cyl(-.4,0,.42,.07,.07,.17,8,hz);b.box(.44,0,.42,.03,1.35,.03,hd);b.quad([.44,1.33,.42],[.44,1.05,.42],[.1,1.08,.46],[.1,1.3,.46],'#c5372c')}}
   if(o==GASTHAUS){b.box(0,0,-.08,.84,.5,.66,'#b9b2a3');fach(.9,.5,.5,.72,-.08,'#f6e7c8');b.dach(-.5,.5,-.5,.34,1,.5,'x','#7a3b2c','#f6e7c8');b.box(.25,1.15,-.2,.14,.5,.14,'#9c5a44','#4a3a34');b.box(0,0,.26,.22,.4,.02,hd);for(const u of[-.28,.28]){fenster(g,u-.07,u+.07,.16,.38,.258);fenster(g,u-.07,u+.07,.64,.86,.292)}b.box(-.38,.62,.4,.03,.03,.24,'#3b3a3a');b.box(-.38,.42,.46,.02,.18,.15,'#e2b33c');b.box(.32,0,.4,.3,.13,.12,hz,'#c98f52');b.cyl(-.3,0,.4,.08,.08,.2,8,hz)}
   if(o==RATHAUS){for(const u of[-.36,-.12,.12,.36])b.box(u,0,.24,.1,.46,.1,'#cbc4b4');b.box(0,0,-.12,.88,.46,.56,'#d9cfba');fach(.92,.46,.55,.78,-.04,'#efbd57');b.dach(-.5,.5,-.46,.38,1.01,.55,'x','#8f3f2d','#efbd57');b.box(0,1.3,-.04,.2,.45,.2,'#fbf1dc');b.cyl(0,1.75,-.04,.18,0,.4,8,'#56807a');b.box(0,2.1,-.04,.02,.14,.02,'#e2b33c');for(const u of[-.3,0,.3])fenster(g,u-.08,u+.08,.62,.88,.358);g.quad([-.06,1.52,.065],[.06,1.52,.065],[.06,1.64,.065],[-.06,1.64,.065],'#ffffff');b.box(0,0,.17,.2,.36,.02,hd)}
   if(o==SCHEUNE){b.box(0,0,-.06,.86,.56,.74,'#9a4a34');for(let i=0;i<9;i++)b.quad([-.43+i*.1,0,.314],[-.415+i*.1,0,.314],[-.415+i*.1,.56,.314],[-.43+i*.1,.56,.314],'#7c3827');b.dach(-.48,.48,-.48,.36,.56,.5,'z','#7a6046','#9a4a34');b.box(0,0,.32,.36,.42,.02,'#f1e3c6');b.quad([-.17,.02,.335],[-.13,.02,.335],[.17,.4,.335],[.13,.4,.335],'#9a4a34');b.quad([.13,.02,.335],[.17,.02,.335],[-.13,.4,.335],[-.17,.4,.335],'#9a4a34');for(const[u,y]of[[.32,0],[.32,.13]])b.box(u,y,.42,.2,.13,.14,'#e0be6a','#ecd08a')}
@@ -441,6 +468,8 @@ function modell(k){const b=new Bau();
   if(k=='blatt'){for(let i=0;i<14;i++){const p=(t,R)=>[Math.cos(t/14*6.283)*R,Math.sin(t/14*6.283)*R,0];b.tri([0,0,0],p(i,.17),p(i+1,.17),i%2?'#c9d0d6':'#b3bbc2');b.tri(p(i,.17),p(i+.9,.22),p(i+1,.17),'#dfe5ea')}}
   if(k=='rad'){for(let i=0;i<10;i++){const p=(t,R,z)=>[Math.cos(t/10*6.283)*R,Math.sin(t/10*6.283)*R,z];for(const z of[-.08,.08]){b.quad(p(i,.36,z),p(i+1,.36,z),p(i+1,.3,z),p(i,.3,z),'#6d4a30');if(i%2)b.quad(p(i-.12,.31,z),p(i+.12,.31,z),p(i+.6,.04,z),p(i-.6,.04,z),'#8a6240')}b.quad(p(i,.28,-.08),p(i,.28,.08),p(i,.42,.08),p(i,.42,-.08),'#a87c4e')}}
   if(k=='flamme'){b.cyl(0,0,0,.11,0,.36,6,'#ffffff');b.cyl(.06,0,.05,.07,0,.22,5,'#ffffff');b.cyl(-.07,0,-.03,.06,0,.24,5,'#ffffff')}
+  if(typeof k=='string'&&k[0]=='p'&&k[1]=='#'){const c=k.slice(1);for(const e of[-.035,.035])b.box(e,0,0,.05,.12,.06,'#5a4632');b.cyl(0,.1,0,.085,.055,.16,7,c,false);b.box(0,.15,0,.13,.025,.11,'#4a3524');for(const e of[-1,1])b.box(e*.08,.14,.02,.035,.11,.045,sh(c,.82));b.box(0,.255,0,.08,.085,.08,'#efc39d');b.cyl(0,.325,0,.085,.07,.02,8,'#7a5535');b.cyl(0,.34,0,.055,.035,.05,7,'#8d6643')}
+  if(typeof k=='string'&&k[0]=='c'&&k[1]=='#'){const l=k.length>8,c=k.slice(1,8);if(l)for(const e of[-.02,.025])b.box(.09,.25+e,0,.045,.045,.36,sh(c,1+e*4));else{b.box(0,.17,.12,.13,.11,.1,c);b.box(0,.215,.12,.14,.02,.11,'#6d4a30')}}
   if(k=='puff')b.blob(0,0,0,.12,'#ffffff');
   if(k=='stein')b.blob(0,-.1,0,.12,'#8f8b80');
   if(k=='fl'){for(let i=0;i<4;i++){const a=i*Math.PI/2+.4,c=Math.cos(a),s=Math.sin(a),p=(r,w)=>[c*r-s*w,s*r+c*w,0];b.quad(p(.05,-.02),p(.05,.02),p(.72,.02),p(.72,-.02),'#6d4a30');b.quad(p(.2,.02),p(.2,.15),p(.7,.15),p(.7,.02),'#fff7e6')}}
@@ -504,7 +533,7 @@ function landschaft(art){
   W=alt;return w}
 
 /* ---------- Speichern ---------- */
-const FE=['H','G','O','V','C','R'],MAX={H:9,G:4,O:56,V:6,C:6,R:4};
+const FE=['H','G','O','V','C','R'],MAX={H:9,G:4,O:63,V:6,C:6,R:4};
 const packen=w=>{let s='';for(const f of FE){const a=w[f];for(let i=0;i<M;){let n=1;while(i+n<M&&n<255&&a[i+n]==a[i])n++;s+=String.fromCharCode(n,a[i]);i+=n}}return'FH3.'+btoa(s)};
 const entpacken=t=>{try{t=String(t).replace(/\s/g,'');const ver=+(/^FH([123])\./.exec(t)||[])[1],alt=ver==1,nF=ver<3?5:6;if(!ver)return null;const n0=alt?32:N,m=n0*n0,s=atob(t.slice(4)),w={};for(const f of FE)w[f]=new Uint8Array(m);let k=0,i=0;
   for(let p=0;p+1<s.length;p+=2){const n=s.charCodeAt(p),v=s.charCodeAt(p+1),f=k<nF&&FE[k];if(!f||!n||i+n>m||v>MAX[f])return null;w[f].fill(v,i,i+n);i+=n;if(i==m){i=0;k++}}if(k!=nF)return null;if(ver<3)for(let i=0;i<m;i++)if(w.O[i]==MAUER)w.C[i]=0;if(!alt)return w;
@@ -520,7 +549,7 @@ const ZEITEN=[
   {n:'Nacht',sky:'#22305c',sun:'#93abff',si:.36,hs:'#7e92d8',hg:'#33406a',hi:.5,p:[8,15,-6],wa:'#27477c',gl:'#ffd36b',ha:1}];
 function los(gemerkt){
   if(!window.THREE){sag('Die 3D-Bibliothek konnte nicht laden. Bitte Seite neu öffnen.');return}
-  let R;const cv=$('welt');
+  let sd=null,freiCode=null;let R;const cv=$('welt');
   try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true})}catch{sag('Dein Browser kann hier leider kein 3D anzeigen.');return}
   W=entpacken(gemerkt&&gemerkt.code)||entpacken(lies('flusshausen.stadt'))||landschaft('dorf');
   const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -538,14 +567,14 @@ function los(gemerkt){
     burg:[['mauer','Mauer'],['turm','Turm'],['palas','Rittersaal'],['fahne','Fahne'],['kaserne','Kaserne'],['zelt','Zelt'],['puppe','Waffen'],['feuer','Lagerfeuer'],['fass','Fässer']],
     armee:[['soldat','Schwert'],['spiess','Speere'],['bogen','Bogen'],['reiter','Ritter'],['kata','Katapult'],['balliste','Balliste'],['ramme','Ramme'],['bturm','Sturmturm'],['kanone','Kanone']],
     handel:[['stand','Gemüse'],['tuch','Tuch'],['fischh','Fisch'],['karren','Händler'],['kontor','Kontor']],
-    handwerk:[['schrein','Schreinerei'],['saege','Sägewerk'],['holz','Holzstapel'],['bruch','Steinbruch'],['metz','Steinmetz'],['schmiede','Schmiede'],['baeck','Bäckerei']],
+    handwerk:[['schrein','Schreinerei'],['saege','Sägewerk'],['holz','Holzstapel'],['bruch','Steinbruch'],['metz','Steinmetz'],['holzf','Holzfäller'],['foerst','Förster'],['fischer','Fischer'],['bergw','Bergwerk'],['schmiede','Schmiede'],['baeck','Bäckerei']],
     natur:[['baum','Baum'],['tanne','Tannen'],['blumen','Blumen'],['feld','Feld'],['strand','Strand'],['fels','Fels']],
     tiere:[['schaf','Schaf'],['kuh','Kuh'],['huhn','Hühner'],['ente','Enten']],
     wasser:[['fluss','Fluss'],['floss','Floß'],['boot','Boot'],['kogge','Kogge'],['kriegss','Kriegsschiff'],['drachen','Drachenboot']],
     huegel:[['heben','Heben'],['senken','Senken'],['ebnen','Ebnen']],
     spass:[['feuerwerk','Feuerwerk'],['ballon','Ballon']]};
   const OB={haus:HAUS,mauer:MAUER,turm:TURM,kirche:KIRCHE,muehle:MUEHLE,brunnen:BRUNNEN,laterne:LATERNE,zaun:ZAUN,holz:HOLZ,baum:BAUM,tanne:TANNE,blumen:BLUMEN,fels:FELS,schaf:SCHAF,floss:FLOSS,boot:BOOT,
-    schrein:SCHREIN,saege:SAEGE,bruch:BRUCH,metz:METZ,schmiede:SCHMIEDE,baeck:BAECK,palas:PALAS,fahne:FAHNE,kata:KATA,zelt:ZELT,feuer:FEUER,fass:FASS,puppe:PUPPE,stand:STAND,kuh:KUH,huhn:HUHN,ente:ENTE,ballon:BALLON,soldat:SOLDAT,spiess:SPIESS,bogen:BOGEN,reiter:REITER,balliste:BALLISTE,ramme:RAMME,bturm:BTURM,kanone:KANONE,kriegss:KRIEGSS,drachen:DRACHEN,kogge:KOGGE,gasthaus:GASTHAUS,rathaus:RATHAUS,scheune:SCHEUNE,leucht:LEUCHT,kaserne:KASERNE,karren:KARREN,kontor:KONTOR,tuch:TUCH,fischh:FISCHH};
+    schrein:SCHREIN,saege:SAEGE,bruch:BRUCH,metz:METZ,schmiede:SCHMIEDE,baeck:BAECK,palas:PALAS,fahne:FAHNE,kata:KATA,zelt:ZELT,feuer:FEUER,fass:FASS,puppe:PUPPE,stand:STAND,kuh:KUH,huhn:HUHN,ente:ENTE,ballon:BALLON,soldat:SOLDAT,spiess:SPIESS,bogen:BOGEN,reiter:REITER,balliste:BALLISTE,ramme:RAMME,bturm:BTURM,kanone:KANONE,kriegss:KRIEGSS,drachen:DRACHEN,kogge:KOGGE,gasthaus:GASTHAUS,rathaus:RATHAUS,scheune:SCHEUNE,leucht:LEUCHT,kaserne:KASERNE,karren:KARREN,kontor:KONTOR,tuch:TUCH,fischh:FISCHH,holzf:HOLZF,foerst:FOERST,fischer:FISCHER,bergw:BERGW};
   const bilder={};{
     R.setPixelRatio(1);R.setSize(120,120,false);const oc=new THREE.OrthographicCamera(-1,1,1,-1,.1,60),ts=new THREE.Scene();
     const s1=new THREE.DirectionalLight('#fff2d8',.8);s1.position.set(-3,8,5);ts.add(new THREE.HemisphereLight('#fff','#a89878',.68),s1);R.setClearColor(0,0);
@@ -565,7 +594,7 @@ function los(gemerkt){
       else if(['rathaus','leucht','bturm','kontor','gasthaus'].includes(id)){S(24,24,OB[id]);r=1.3;y=1.4}
       else if(id=='ballon'){cells=[];r=1.1;y=.95}
       else if(id=='palas'||id=='fahne'){S(24,24,OB[id]);r=1.2;y=1.35}
-      else if(['schrein','saege','bruch','metz','schmiede','baeck'].includes(id)){S(24,24,OB[id],1);r=.86;y=.88}
+      else if(['schrein','saege','bruch','metz','schmiede','baeck','holzf','foerst','fischer','bergw'].includes(id)){S(24,24,OB[id],1);r=.86;y=.88}
       else{S(24,24,OB[id]);y=id=='laterne'||id=='brunnen'?.95:.8}
       const b=new Bau(),g=new Bau(),l=new Bau();for(const[x,z]of cells){gelaende(b,x,z);objekt(b,g,l,x,z)}
       const gr=new THREE.Group();if(b.p.length)gr.add(new THREE.Mesh(b.geo(),matt));if(g.p.length)gr.add(new THREE.Mesh(g.geo(),glut));
@@ -614,17 +643,17 @@ function los(gemerkt){
       if(o==SCHMIEDE){const a=drehung(x,z),[u,w]=lok(a,.28,-.2),[f,g]=lok(a,-.16,.14);add('flamme','flamme',f,y+.04,g,a,{},flammM);rauch(u,y+1.3,w)}
       if(o==BAECK){const[u,w]=lok(drehung(x,z),-.3,-.25);rauch(u,y+1.1,w)}}
     menschen=menschen.filter(m=>{const ok=frei(...m.a)&&frei(...m.b);if(!ok)volk.remove(m.m);return ok});
-    const soll=Math.min(40,Math.round(ew/7),wege.length>>1);while(menschen.length>soll)volk.remove(menschen.pop().m);
+    const soll=sd?0:Math.min(40,Math.round(ew/7),wege.length>>1);while(menschen.length>soll)volk.remove(menschen.pop().m);
     while(menschen.length<soll){const a=wege[Math.random()*wege.length|0],m=new THREE.Mesh(geo(KL[Math.random()*5|0]),matt);volk.add(m);menschen.push({m,a,b:a,v:a,t:1,g:.45+Math.random()*.4,s:Math.random()*.3-.15})}
-    wagenL=wagenL.filter(m=>{const ok=frei(...m.a)&&frei(...m.b);if(!ok)volk.remove(m.m);return ok});const wsoll=wege.length>5?Math.min(8,hd):0;while(wagenL.length>wsoll)volk.remove(wagenL.pop().m);
+    wagenL=wagenL.filter(m=>{const ok=frei(...m.a)&&frei(...m.b);if(!ok)volk.remove(m.m);return ok});const wsoll=wege.length>5?Math.min(sd?3:8,hd):0;while(wagenL.length>wsoll)volk.remove(wagenL.pop().m);
     while(wagenL.length<wsoll){const a=wege[Math.random()*wege.length|0],m=new THREE.Mesh(geo('wagen'),matt);m.castShadow=true;volk.add(m);wagenL.push({m,a,b:a,v:a,t:1,g:.38,s:0})}
-    $('leute').textContent=ew==1?'1 Bewohner':ew+' Bewohner';R.shadowMap.needsUpdate=true}
+    if(!sd)$('leute').textContent=ew==1?'1 Bewohner':ew+' Bewohner';R.shadowMap.needsUpdate=true}
 
   /* Kamera */
   const blick={x:1,z:2.5,w:.62,n:.72,d:34},ziel={};
   const kam=()=>{blick.n=Math.max(.3,Math.min(1.45,blick.n));blick.d=Math.max(7,Math.min(110,blick.d));blick.x=Math.max(-25,Math.min(25,blick.x));blick.z=Math.max(-25,Math.min(25,blick.z));
     const c=Math.cos(blick.n)*blick.d;cam.position.set(blick.x+Math.sin(blick.w)*c,Math.sin(blick.n)*blick.d+.5,blick.z+Math.cos(blick.w)*c);cam.lookAt(blick.x,.5,blick.z)};
-  const groesse=()=>{if(!innerWidth)return;const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;const v=document.body.classList.contains('schau')||document.body.classList.contains('krieg')?0:$('unten').offsetHeight/2;cam.setViewOffset(w,h,0,v,w,h);cam.updateProjectionMatrix()};
+  const groesse=()=>{if(!innerWidth)return;const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;const v=document.body.classList.contains('schau')||document.body.classList.contains('krieg')?0:$(document.body.classList.contains('siedler')?'sunten':'unten').offsetHeight/2;cam.setViewOffset(w,h,0,v,w,h);cam.updateProjectionMatrix()};
   if(innerWidth<innerHeight){blick.d=58;blick.x=-1;blick.z=0}addEventListener('resize',groesse);
   const schieb=(dx,dy)=>{const f=blick.d*.62/innerHeight,s=Math.sin(blick.w),c=Math.cos(blick.w),u=-dx*f,v=-dy*f/Math.sin(blick.n);blick.x+=u*c+v*s;blick.z+=-u*s+v*c};
 
@@ -634,7 +663,7 @@ function los(gemerkt){
   let von=null,ueber=1;const F3=c=>new THREE.Color(c),jetzt={};
   const licht=(z,t)=>{const e=ZEITEN[z];for(const k of['sky','sun','hs','hg','wa','gl'])jetzt[k]=von?von[k].clone().lerp(F3(e[k]),t):F3(e[k]);for(const k of['si','hi','ha'])jetzt[k]=von?von[k]+(e[k]-von[k])*t:e[k];jetzt.p=new THREE.Vector3(...e.p);if(von)jetzt.p.lerpVectors(von.p,jetzt.p.clone(),t);
     const hm=jetzt.sky.clone();if(wetter)hm.lerp(F3(z==3?'#1b2440':wetter==1?'#7f8f9b':'#dbe4ea'),.6);sz.background.copy(hm);sz.fog.color.copy(hm);sonne.color.copy(jetzt.sun);sonne.intensity=jetzt.si*(wetter==1?.5:wetter?.7:1);hemi.color.copy(jetzt.hs);if(wetter==2)hemi.color.lerp(F3(z==3?'#9fb2ea':'#eef4ff'),.7);hemi.groundColor.copy(jetzt.hg);hemi.intensity=jetzt.hi*(wetter==2?1.15:1);wasser.material.color.copy(jetzt.wa);glut.color.copy(jetzt.gl);schein.opacity=jetzt.ha;sonne.position.copy(jetzt.p).multiplyScalar(3);R.shadowMap.needsUpdate=true};
-  const zeitSetz=z=>{von={...jetzt};zeit=z;ueber=0;document.body.classList.toggle('nacht',z==3);merk('flusshausen.zeit',z);sag(ZEITEN[z].n)};
+  const zeitSetz=(z,leise)=>{von={...jetzt};zeit=z;ueber=0;document.body.classList.toggle('nacht',z==3);merk('flusshausen.zeit',z);if(!leise)sag(ZEITEN[z].n)};
   licht(zeit,1);document.body.classList.toggle('nacht',zeit==3);
 
   /* Ton */
@@ -644,7 +673,7 @@ function los(gemerkt){
   let wz='haus',farbe=1,reich=1,dicke=0,mhoch=1,gross=0,gruppe='bauen',zur=[],vor=[],ebene=1,st0=null;
   const kopieW=w=>{const n={};for(const f of FE)n[f]=w[f].slice();return n};
   const knopf=()=>{$('undo').disabled=!zur.length;$('redo').disabled=!vor.length};
-  let sp;const sichern=()=>{clearTimeout(sp);sp=setTimeout(()=>merk('flusshausen.stadt',packen(stand())),400)};
+  let sp;const sichern=()=>{if(sd)return;clearTimeout(sp);sp=setTimeout(()=>sd||merk('flusshausen.stadt',packen(stand())),400)};
   const wechsel=w=>{W=w;alles();sichern();knopf()};
   const nurWasser=[FLOSS,BOOT,ENTE,...SCHIFF],aufWasser=[HAUS,MAUER,TURM,BRUECKE,BALLON,...nurWasser];
   const besitzer=(x,z)=>{for(let j=-2;j<3;j++)for(let i=-2;i<3;i++)if(get('O',x+i,z+j)==KIRCHE&&get('V',x+i,z+j)>Math.max(Math.abs(i),Math.abs(j)))return[x+i,z+j]};
@@ -654,7 +683,7 @@ function los(gemerkt){
     if(x<v||z<v||x>=N-v||z>=N-v)return void sag('Zu nah am Kartenrand für eine größere Kirche');
     let a=v>1?W.C[i]:[2,1,3,0].find(k=>wegig(x+D[k][0]*(v+1),z+D[k][1]*(v+1))||wegig(x+D[k][0],z+D[k][1]))??2;const h=W.H[i];
     if(v>1)raeum(x,z);else W.O[i]=0;raum(x,z,v,(k,p,q)=>{const b=[KIRCHE,TEIL].includes(W.O[k])&&besitzer(p,q);if(b)raeum(...b)});
-    raum(x,z,v,k=>{W.H[k]=h;W.G[k]=1;W.O[k]=TEIL;W.V[k]=0;W.C[k]=0});W.O[i]=KIRCHE;W.V[i]=v+1;W.C[i]=a;sag(v==1?'Ein großer Dom! Noch einmal für die Kathedrale.':'Die Kathedrale steht!');glocke();return true}
+    raum(x,z,v,k=>{W.H[k]=h;W.G[k]=1;W.O[k]=TEIL;W.V[k]=0;W.C[k]=0});W.O[i]=KIRCHE;W.V[i]=v+1;W.C[i]=a;if(!sd)sag(v==1?'Ein großer Dom! Noch einmal für die Kathedrale.':'Die Kathedrale steht!');if(!nachhol)glocke();return true}
   const glocke=()=>[196,247,294].forEach((f,i)=>setTimeout(()=>plopp(f,1.4),i*260));
   function tu(x,z,tipp){if(krieg)return void(tipp&&sag('Erst die Schlacht beenden'));
     const i=ix(x,z),{H,G,O,V,C}=W,o=O[i],k=OB[wz];const nass=()=>{H[i]=0;const w=strasse(G[i]);G[i]=0;if(!aufWasser.includes(o))O[i]=w?BRUECKE:0},trocken=()=>{if(o==BRUECKE){O[i]=0;G[i]=V[i]>1?4:1}if(nurWasser.includes(o))O[i]=0};
@@ -706,7 +735,7 @@ function los(gemerkt){
       if(inn(zx,zz)&&!st0){const i=ix(zx,zz),o=W.O[i];if(fest.includes(o)&&o!=KIRCHE&&o!=TEIL){zur.push(kopieW(W));vor=[];if([HAUS,TURM,MAUER].includes(o)&&W.V[i]>1)W.V[i]--;else W.O[i]=0;markier(zx,zz);sichern();knopf()}}return true})};
   /* Schlacht */
   const ST={[SOLDAT]:{hp:44,d:7,r:.8,v:.95,t:.8},[SPIESS]:{hp:38,d:8,r:1.15,v:.9,t:1},[BOGEN]:{hp:24,d:5,r:4.6,v:.9,t:1.3,s:'pfeil'},[REITER]:{hp:56,d:11,r:.9,v:1.9,t:.8},[KATA]:{hp:42,d:20,r:7.5,v:.42,t:3.4,s:'stein',b:3.5,f:1.1},[BALLISTE]:{hp:38,d:19,r:6.2,v:.5,t:2.2,s:'pfeil',b:1},[RAMME]:{hp:130,d:42,r:.95,v:.55,t:1.7,b:1,u:.12},[BTURM]:{hp:150,d:7,r:4.6,v:.42,t:1,s:'pfeil'},[KANONE]:{hp:42,d:27,r:8,v:.42,t:3.2,s:'kugel',b:3,f:.8},[KRIEGSS]:{hp:130,d:18,r:6.5,v:.85,t:1.9,s:'kugel',b:2,f:.7},[DRACHEN]:{hp:80,d:9,r:3,v:1.4,t:1,s:'pfeil'}};
-  const FESTB=[HAUS,TURM,MAUER,KIRCHE,TEIL,MUEHLE,PALAS,SCHREIN,SAEGE,METZ,SCHMIEDE,BAECK,BRUNNEN,GASTHAUS,RATHAUS,SCHEUNE,LEUCHT,KASERNE,KONTOR],BHP={[MAUER]:80,[TURM]:80,[PALAS]:170,[KASERNE]:100};
+  const FESTB=[HAUS,TURM,MAUER,KIRCHE,TEIL,MUEHLE,PALAS,SCHREIN,SAEGE,METZ,SCHMIEDE,BAECK,BRUNNEN,GASTHAUS,RATHAUS,SCHEUNE,LEUCHT,KASERNE,KONTOR,HOLZF,FOERST,FISCHER,BERGW],BHP={[MAUER]:80,[TURM]:80,[PALAS]:170,[KASERNE]:100};
   let krieg=null;const heer=new THREE.Group();sz.add(heer);const stand=()=>krieg?krieg.vorher:W;
   const mitte=c=>[c%N-N/2+.5,(c/N|0)-N/2+.5];
   const truppNeu=(o,rr,x,z)=>{const s=ST[o],m=new THREE.Mesh(geo('e'+o+'_'+rr+'_4'),matt);m.castShadow=true;heer.add(m);const e={o,r:rr,hp:s.hp*1.7,x,z,y:s2y(o,x,z),m,cd:Math.random()*s.t,pt:Math.random()*.6,pfad:null,n:4,ry:0,w:SCHIFF.includes(o),q:Math.random()*9};krieg.e.push(e);return e};
@@ -794,14 +823,15 @@ function los(gemerkt){
   cv.addEventListener('pointerdown',e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch{}fi.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(geh&&fi.size>1)return;if(fi.size==2){if(art=='malen')ende(st0&&st0.n<3);art='zwei';zwei=zweiLage();return}if(fi.size>2)return;
     start=letzte={x:e.clientX,y:e.clientY};const schau=document.body.classList.contains('schau');
-    art=geh?'um':e.pointerType=='mouse'&&e.button==2?'dreh':e.pointerType=='mouse'&&e.button==1?'schieb':schau?'dreh':wz=='hand'||krieg?'schieb':'tipp'});
+    art=geh?'um':e.pointerType=='mouse'&&e.button==2?'dreh':e.pointerType=='mouse'&&e.button==1?'schieb':schau?'dreh':sd?'sied':wz=='hand'||krieg?'schieb':'tipp'});
   cv.addEventListener('pointermove',e=>{const f=fi.get(e.pointerId);if(!f)return;const dx=e.clientX-f.x,dy=e.clientY-f.y;f.x=e.clientX;f.y=e.clientY;
     if(art=='zwei'&&fi.size>=2){const n=zweiLage();schieb(n.x-zwei.x,n.y-zwei.y);blick.d*=zwei.d/Math.max(20,n.d);let w=n.w-zwei.w;if(w>Math.PI)w-=2*Math.PI;if(w<-Math.PI)w+=2*Math.PI;blick.w+=w;zwei=n;return}
     if(art=='um'){const um=umkehr?-1:1;geh.w-=dx*.006*um;geh.n=Math.max(-1,Math.min(1.1,geh.n-dy*.005*um));return}
+    if(art=='sied'&&Math.hypot(e.clientX-start.x,e.clientY-start.y)>8)art='schieb';
     if(art=='dreh'){blick.w-=dx*.007;blick.n+=dy*.005}if(art=='schieb')schieb(dx,dy);
     if(art=='tipp'&&Math.hypot(e.clientX-start.x,e.clientY-start.y)>9){art='malen';const c=zelle(start.x,start.y);beginn(c);if(c)pinsel(...c,false)}
     if(art=='malen'){const l=Math.hypot(f.x-letzte.x,f.y-letzte.y),s=Math.max(1,Math.ceil(l/10));for(let i=1;i<=Math.min(s,30);i++){const c=zelle(letzte.x+(f.x-letzte.x)*i/s,letzte.y+(f.y-letzte.y)*i/s);if(c)pinsel(...c,false)}letzte={x:f.x,y:f.y}}});
-  const hoch=e=>{if(!fi.delete(e.pointerId))return;if(art=='tipp'&&e.type=='pointerup'){const c=zelle(start.x,start.y);if(c){beginn(c);pinsel(...c,true);ende()}}if(art=='malen')ende();if(!fi.size)art=null;else if(art!='zwei')art='warten'};
+  const hoch=e=>{if(!fi.delete(e.pointerId))return;if(art=='sied'&&e.type=='pointerup')siedTipp(start.x,start.y);if(art=='tipp'&&e.type=='pointerup'){const c=zelle(start.x,start.y);if(c){beginn(c);pinsel(...c,true);ende()}}if(art=='malen')ende();if(!fi.size)art=null;else if(art!='zwei')art='warten'};
   cv.addEventListener('pointerup',hoch);cv.addEventListener('pointercancel',hoch);cv.addEventListener('contextmenu',e=>e.preventDefault());
   cv.addEventListener('wheel',e=>{e.preventDefault();blick.d*=Math.exp(e.deltaY*.0011)},{passive:false});
 
@@ -841,16 +871,225 @@ function los(gemerkt){
   $('laden').onclick=()=>{const w=entpacken($('code').value);if(w){neuW(w);$('dlg').close();sag('Stadt geladen')}else $('laden').textContent='Code passt nicht'};
   const tonT=()=>$('ton').textContent=tonAn?'Ton ist an':'Ton ist aus';tonT();$('ton').onclick=()=>{tonAn=!tonAn;merk('flusshausen.ton',tonAn?1:0);tonT();plopp(400)};
   const umT=()=>$('umk').textContent=umkehr?'Umsehen: umgekehrt':'Umsehen: normal';umT();$('umk').onclick=()=>{umkehr=!umkehr;merk('flusshausen.umkehr',umkehr?1:0);umT()};
-  addEventListener('pagehide',()=>merk('flusshausen.stadt',packen(stand())));
-  window.claude?.hot?.snapshot(()=>({code:packen(stand()),zeit,wetter}));
+  addEventListener('pagehide',()=>sd?siedSichern():merk('flusshausen.stadt',packen(stand())));document.addEventListener('visibilitychange',()=>{if(!sd)return;if(document.hidden){siedSichern();sd.fort=Date.now()}else if(sd.fort&&!sd.neu&&Date.now()-sd.fort>40000){const w=(Date.now()-sd.fort)/1000;sd.fort=0;nachhol=Math.min(1200,w);sd.vorher={p:P(),h:Object.keys(sd.geb).length,min:Math.round(w/60)}}});
+  window.claude?.hot?.snapshot(()=>{if(sd)siedSichern();return{code:sd?freiCode:packen(stand()),zeit,wetter}});
 
+  /* ================= Siedler-Insel ================= */
+  const WAREN={holz:['Holz','#7c5835'],bretter:['Bretter','#d9a566'],stein:['Stein','#b9b2a3'],fisch:['Fisch','#8fb3c7'],korn:['Korn','#e8bf45'],mehl:['Mehl','#fbf6ea'],brot:['Brot','#c98a4a'],eisen:['Eisen','#6b7078'],werkzeug:['Werkzeug','#9aa7b5'],moebel:['Möbel','#a0623a'],gold:['Gold','#e2b33c']};
+  /* o Bauteil, k Kosten [Bretter, Stein], s Schwerpunkt, j Beruf, ein/aus Waren, t Arbeitszeit, ab Stufe */
+  const BT={
+    haus:{o:HAUS,n:'Wohnhaus',k:[4,1],s:'wohnen',hilf:'Platz für vier Siedler, ausgebaut für mehr.'},
+    holzf:{o:HOLZF,n:'Holzfällerhütte',k:[2,0],s:'handwerk',j:['Holzfäller','Holzfällerin'],f:'#a5452f',t:4,aus:['holz',1],hilf:'Fällt Bäume in der Umgebung.'},
+    foerster:{o:FOERST,n:'Försterhaus',k:[2,0],s:'handwerk',j:['Förster','Försterin'],f:'#3f7a48',t:3,hilf:'Pflanzt neue Bäume nach.'},
+    saege:{o:SAEGE,n:'Sägewerk',k:[3,1],s:'handwerk',j:['Säger','Sägerin'],f:'#c98f52',ein:{holz:1},aus:['bretter',2],t:4,hilf:'Macht aus einem Stamm zwei Bretter. Am Wasser arbeitet es schneller.'},
+    bruch:{o:BRUCH,n:'Steinbruch',k:[2,0],s:'handwerk',j:['Steinhauer','Steinhauerin'],f:'#8b857b',t:7,aus:['stein',1],hilf:'Braucht Felsen oder Berge in der Nähe.'},
+    fischer:{o:FISCHER,n:'Fischerhütte',k:[3,0],s:'nahrung',j:['Fischer','Fischerin'],f:'#3f6fa8',t:5,aus:['fisch',1],hilf:'Fängt Fisch am Ufer.'},
+    hof:{o:SCHEUNE,n:'Bauernhof',k:[4,1],s:'nahrung',j:['Bauer','Bäuerin'],f:'#8f9a3c',t:2.5,ab:1,hilf:'Legt Felder an und erntet Korn.'},
+    muehle:{o:MUEHLE,n:'Mühle',k:[4,3],s:'nahrung',j:['Müller','Müllerin'],f:'#efe6d2',ein:{korn:2},aus:['mehl',2],t:4,ab:1,hilf:'Mahlt Korn zu Mehl.'},
+    baeck:{o:BAECK,n:'Bäckerei',k:[4,3],s:'nahrung',j:['Bäcker','Bäckerin'],f:'#f3e2bd',ein:{mehl:1},aus:['brot',2],t:4,ab:1,hilf:'Backt aus Mehl Brot.'},
+    brunnen:{o:BRUNNEN,n:'Brunnen',k:[1,3],s:'schoen',ab:1,froh:5,hilf:'Macht die Leute zufriedener.'},
+    lager:{o:HOLZ,n:'Lagerplatz',k:[3,1],s:'handwerk',ab:1,hilf:'Verkürzt die Wege: Waren werden hier abgegeben und geholt.'},
+    schrein:{o:SCHREIN,n:'Schreinerei',k:[5,2],s:'handwerk',j:['Schreiner','Schreinerin'],f:'#a0623a',ein:{bretter:2},aus:['moebel',1],t:6,ab:1,hilf:'Baut Möbel für schönere Häuser und für den Handel.'},
+    bergw:{o:BERGW,n:'Bergwerk',k:[4,2],s:'handwerk',j:['Bergmann','Bergfrau'],f:'#4a4d55',t:8,aus:['eisen',1],ab:2,hilf:'Nur in den Bergen. Fördert Eisen.'},
+    schmiede:{o:SCHMIEDE,n:'Schmiede',k:[4,4],s:'handwerk',j:['Schmied','Schmiedin'],f:'#55504c',ein:{eisen:1,holz:1},aus:['werkzeug',1],t:6,ab:2,hilf:'Mit Werkzeug arbeiten alle schneller.'},
+    gasthaus:{o:GASTHAUS,n:'Gasthaus',k:[6,4],s:'schoen',j:['Wirt','Wirtin'],f:'#7a4f8c',ein:{brot:1},t:9,ab:2,froh:7,hilf:'Bewirtet die Siedler mit Brot.'},
+    markt:{o:STAND,n:'Marktstand',k:[4,1],s:'handel',j:['Händler','Händlerin'],f:'#c8452c',t:7,ab:2,verkauf:1,hilf:'Verkauft, was übrig ist, für Gold.'},
+    kontor:{o:KONTOR,n:'Kontor',k:[8,6],s:'handel',j:['Kaufmann','Kauffrau'],f:'#2f4f7a',t:7,ab:3,verkauf:2,hilf:'Handelt mit fremden Schiffen und bringt viel Gold.'},
+    kirche:{o:KIRCHE,n:'Kirche',k:[8,10],s:'schoen',ab:2,froh:9,hilf:'Mittelpunkt der Gemeinde.'},
+    leucht:{o:LEUCHT,n:'Leuchtturm',k:[3,9],s:'handel',ab:3,froh:3,hilf:'Neue Siedlerschiffe kommen schneller.'},
+    laterne:{o:LATERNE,n:'Laterne',k:[1,1],s:'schoen',ab:1,froh:1,hilf:'Licht am Weg.'},
+    garten:{o:BLUMEN,n:'Blumengarten',k:[1,0],s:'schoen',ab:0,froh:1,hilf:'Einfach schön.'},
+    dom:{o:KIRCHE,n:'Dom',k:[24,36],s:'schoen',ab:4,froh:14,hilf:'Braucht 3 × 3 freie Felder. Das große Werk deiner Siedler.'}};
+  const SW={nahrung:'Nahrung',wohnen:'Wohnen',handwerk:'Handwerk',handel:'Handel',schoen:'Schönes'},SL=['wenig','normal','viel'],SF=[.35,1,2.1];
+  const STUFE=[['Lager',0],['Weiler',10],['Dorf',20],['Marktflecken',34],['Stadt',52],['Blühendes Reich',80]];
+  const NM=['Anton','Bruno','Carl','Emil','Fritz','Gustav','Hannes','Jakob','Karl','Lorenz','Max','Otto','Paul','Rupert','Theo','Veit','Willi','Xaver'],NF=['Alma','Berta','Clara','Dora','Elsa','Frieda','Greta','Hilde','Ida','Käthe','Lotte','Marta','Nele','Paula','Rosa','Thea','Ursel','Wilma'];
+  const DURCH=[0,BAUM,TANNE,BLUMEN,LATERNE,SETZL,SCHAF,KUH,HUHN,FEUER],FREI=[0,BAUM,TANNE,BLUMEN,SETZL];
+  let wunsch='',sTab='lenken',karte=null,sAkku=0,sUI=0,sSave=0,nachhol=0;const leutG=new THREE.Group();sz.add(leutG);
+  const P=()=>sd.leute.length,lag=w=>sd.w[w]||0,essen=()=>lag('fisch')+lag('brot'),von2=i=>[i%N,i/N|0];
+  const zahl=id=>{let n=0;for(const k in sd.geb)if(sd.geb[k].id==id)n++;return n},zahlB=id=>{let n=0;for(const k in sd.bau)if(sd.bau[k].id==id)n++;return n};
+  const speicher=i=>i==sd.haupt||(sd.geb[i]&&sd.geb[i].id=='lager');
+  const betten=()=>{let n=8;for(const k in sd.geb)if(sd.geb[k].id=='haus')n+=2+W.V[k]*2;return n};
+  const neues=t=>{sd.log.unshift(t);sd.log.length=Math.min(sd.log.length,8)},still=()=>nachhol>0;
+  const melde=t=>{neues(t);if(!still())sag(t)};
+  const setzO=(i,o,v=1,c=0)=>{W.O[i]=o;W.V[i]=v;W.C[i]=c;markier(...von2(i))};
+  /* Wegsuche: günstigster Weg von a zum ersten Feld, das ziel(i) erfüllt */
+  const kost=new Float64Array(M),her=new Int32Array(M),heap=[];
+  function pfad(a,ziel,max=60,bruecke=false,alleKosten=false){
+    kost.fill(1e9);her.fill(-1);heap.length=0;kost[a]=0;const rein=(c,i)=>{let k=heap.push([c,i])-1;while(k){const p=k-1>>1;if(heap[p][0]<=heap[k][0])break;[heap[p],heap[k]]=[heap[k],heap[p]];k=p}},raus=()=>{const r=heap[0],l=heap.pop();if(heap.length){heap[0]=l;let k=0;for(;;){let c=2*k+1;if(c>=heap.length)break;if(c+1<heap.length&&heap[c+1][0]<heap[c][0])c++;if(heap[k][0]<=heap[c][0])break;[heap[c],heap[k]]=[heap[k],heap[c]];k=c}}return r};rein(0,a);
+    while(heap.length){const[c,i]=raus();if(c>kost[i])continue;if(i!=a&&ziel&&ziel(i)){const p=[];let k=i;while(k!=a){p.push(k);k=her[k]}return p.reverse()}if(c>max)break;
+      const x=i%N,z=i/N|0,o0=W.O[i];if(i!=a&&!(DURCH.includes(o0)||o0==BRUECKE))continue;
+      for(const d of D){const X=x+d[0],Z=z+d[1];if(!inn(X,Z))continue;const n=ix(X,Z),h=W.H[n],o=W.O[n];let k;if(!h&&o!=BRUECKE){if(!bruecke||(o&&o!=BOOT&&o!=FLOSS&&o!=ENTE))continue;k=9}else k=o==BRUECKE||strasse(W.G[n])?.65:W.G[n]==3?3:o==BAUM||o==TANNE?2.4:1.3;
+        if(Math.abs(Math.max(1,h)-Math.max(1,W.H[i]))>1)k+=alleKosten?30:8;const q=c+k;if(q<kost[n]){kost[n]=q;her[n]=i;rein(q,n)}}}
+    return null}
+  const beiHaupt=()=>pfad(sd.haupt,null,1e6,false,true);
+  const umkreis=(i,r,f)=>{const[x,z]=von2(i);let n=0;for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++)if((a||b)&&inn(x+a,z+b)&&f(ix(x+a,z+b)))n++;return n};
+  const baum=i=>W.O[i]==BAUM||W.O[i]==TANNE,wasserF=i=>!W.H[i],festF=i=>!DURCH.includes(W.O[i])&&W.O[i]!=BRUECKE;
+  /* ---------- Bauplatz ---------- */
+  function geht(id,i){const[x,z]=von2(i);if(x<1||z<1||x>N-2||z>N-2)return'Zu nah am Kartenrand';if(!W.H[i])return'Hier ist Wasser';if(!FREI.includes(W.O[i])||sd.bau[i])return'Hier steht schon etwas';if(W.G[i]==3)return'Hier ist ein Feld';if(strasse(W.G[i])&&id!='laterne')return'Hier verläuft ein Weg';
+    if(id=='laterne')return null;if(id=='dom'&&umkreis(i,1,k=>!W.H[k]||!FREI.includes(W.O[k])||W.G[k]||Math.abs(W.H[k]-W.H[i])>1||sd.bau[k]))return'Der Dom braucht 3 × 3 freie, ebene Felder';
+    if((id=='fischer'||id=='leucht')&&!umkreis(i,2,wasserF))return'Muss ans Wasser';if(id=='bruch'&&!umkreis(i,3,k=>W.O[k]==FELS||W.H[k]>=4))return'Braucht Felsen oder Berge in der Nähe';if(id=='bergw'&&W.H[i]<3)return'Geht nur in den Bergen';if(id=='hof'&&umkreis(i,2,k=>W.H[k]&&!W.G[k]&&FREI.includes(W.O[k]))<7)return'Zu wenig Platz für Felder';
+    const nb=D.map(d=>[x+d[0],z+d[1]]).filter(c=>inn(...c)).map(c=>ix(...c));if(nb.filter(k=>W.H[k]&&!festF(k)).length<(id=='garten'?1:2))return'Kein Zugang';
+    for(const k of nb)if(festF(k)&&(sd.geb[k]||sd.bau[k]||k==sd.haupt)){const[a,b]=von2(k);if(D.filter(d=>inn(a+d[0],b+d[1])&&ix(a+d[0],b+d[1])!=i&&W.H[ix(a+d[0],b+d[1])]&&!festF(ix(a+d[0],b+d[1]))).length<1)return'Würde den Nachbarn einsperren'}return null}
+  function platz(id){beiHaupt();const ko=kost.slice(),wasn=[];let b=-1,bs=1e9;for(let i=0;i<M;i++){const c=ko[i];if(c>75||c<1.5||geht(id,i))continue;const[x,z]=von2(i),eng=umkreis(i,1,festF),str=D.some(d=>inn(x+d[0],z+d[1])&&strasse(W.G[ix(x+d[0],z+d[1])]));let s=c+hash(x,z,sd.id)*2.5-(str?2.5:0)+(eng>(id=='haus'?3:2)?9:0);
+      if(id=='haus')s-=Math.min(3,umkreis(i,2,k=>W.O[k]==HAUS))*1.2;if(id=='holzf')s-=Math.min(14,umkreis(i,4,baum))*1.1;else if(id=='foerster')s-=Math.min(14,umkreis(i,4,k=>W.H[k]&&!W.O[k]&&!W.G[k]))*.35-(umkreis(i,5,k=>W.O[k]==HOLZF)?0:8);else if(baum(i))s+=1;
+      if(id=='saege'&&D.some(d=>inn(x+d[0],z+d[1])&&wasserF(ix(x+d[0],z+d[1]))))s-=7;if(id=='hof')s-=umkreis(i,2,k=>W.H[k]&&!W.G[k]&&!W.O[k])*.35;if(id=='lager')s=Math.abs(c-15)+umkreis(i,6,k=>sd.geb[k]&&BT[sd.geb[k].id].j)*-1.6+(umkreis(i,9,k=>speicher(k))?25:0);if(['kirche','brunnen','gasthaus','markt','dom'].includes(id))s-=umkreis(i,4,k=>W.O[k]==HAUS)*.6;if(id=='laterne'){if(!strasse(W.G[i])||umkreis(i,3,k=>W.O[k]==LATERNE))continue;s=c}if(id=='garten')s-=umkreis(i,2,k=>W.O[k]==HAUS)*1.5;
+      if(s<bs){bs=s;b=i}}return b}
+  function auftrag(id,i,wu=false){const d=BT[id];if(id=='laterne'){if(lag('bretter')<1||lag('stein')<1)return wu&&sag('Dafür fehlen gerade Bretter oder Stein');sd.w.bretter--;sd.w.stein--;setzO(i,LATERNE);W.G[i]=1;sd.geb[i]={id,w:0};return}if(baum(i))sd.w.holz++;delete sd.setz[i];delete sd.res[i];const g=strasse(W.G[i]);setzO(i,BAUST,1,(hash(...von2(i),5)*7)|0);if(id=='dom')raum(...von2(i),1,k=>{if(k!=i){if(baum(k))sd.w.holz++;W.O[k]=0;W.H[k]=W.H[i]}});sd.bau[i]={id,br:d.k[0],st:d.k[1],ub:0,us:0,ar:3+d.k[0]+d.k[1],ges:3+(d.k[0]+d.k[1])*2,wu,g};if(!still())plopp(300)}
+  function wegbau(i){const p=pfad(i,k=>strasse(W.G[k])||k==sd.haupt,90,true);if(!p)return;p.forEach(k=>{if(k==sd.haupt||strasse(W.G[k]))return;if(!W.H[k]){setzO(k,BRUECKE);return}if(!DURCH.includes(W.O[k])||W.O[k]==LATERNE)return;delete sd.setz[k];W.O[k]=0;W.G[k]=1;markier(...von2(k))})}
+  function fertig(i){const b=sd.bau[i],d=BT[b.id];delete sd.bau[i];if(b.up){W.V[i]=b.up;W.O[i]=b.up2||HAUS;W.C[i]=b.c;markier(...von2(i));melde(b.up2?'Das Haupthaus ist größer geworden':'Ein Haus wurde ausgebaut');return}
+    setzO(i,d.o,1,(hash(...von2(i),5)*7)|0);if(b.id=='laterne')W.G[i]=1;if(b.id!='laterne'&&b.id!='garten')wegbau(i);sd.geb[i]={id:b.id,w:0};if(b.id=='dom'){const[x,z]=von2(i);W.V[i]=1;W.G[i]=0;const a=sag;wachsen(x,z);wegbau(ix(x,z))}melde((b.wu?'Dein Wunsch ist fertig: ':'Fertig gebaut: ')+d.n);if(!still()){const[a,c]=mitte(i);funken(a,boden(...von2(i))+.6,c,'#ffe7a8',16,1.4,2,.8,false);plopp(520,.25)}}
+  /* ---------- Das Dorf plant selbst ---------- */
+  function planen(){for(const i in sd.bau){const b=sd.bau[i];if(b.br<=0&&b.st<=0&&b.ar<=0)fertig(+i)}const p=P(),st=sd.stufe,S=sd.sw,n=id=>zahl(id)+zahlB(id),of=Object.keys(sd.bau).length;
+    for(const i in sd.geb){const g=sd.geb[i],d=BT[g.id];if(!d.j||g.aus)continue;if(g.w&&!sd.leute.some(e=>e.id==g.w))g.w=0}
+    const fr=sd.leute.filter(e=>e.b<0),min=Math.max(2,Math.round(p*.18));if(fr.length>min){const off=Object.keys(sd.geb).filter(i=>BT[sd.geb[i].id].j&&!sd.geb[i].w&&!sd.geb[i].aus).sort((a,b)=>rang(sd.geb[b].id)-rang(sd.geb[a].id));if(off.length){const e=fr.filter(e=>!e.last&&!e.auf)[0];if(e){e.b=+off[0];sd.geb[off[0]].w=e.id;e.ph='heim';e.weg=[];e.t=0;aussehen(e)}}}
+    if(of>=Math.min(4,1+Math.floor(p/12)))return;const satt=essen()/p,holzOk=n('holzf')&&n('saege'),liste=[],w=(id,s)=>{if((BT[id].ab||0)<=st)liste.push([id,s*SF[S[BT[id].s]]])},soll=(id,m,s)=>{const f=m-n(id);if(f>0)w(id,s*Math.min(2,f/Math.max(1,m)+.5))};
+    const jobs=Object.values(sd.geb).filter(g=>BT[g.id].j).length+Object.values(sd.bau).filter(b=>BT[b.id].j).length,luft=p-min-jobs;
+    if(!n('holzf'))return bauPlan('holzf');if(!n('saege'))return bauPlan('saege');if(!n('fischer'))return bauPlan('fischer');
+    if(p+3>=betten()+zahlB('haus')*4)w('haus',9);else if(p+7>=betten()+zahlB('haus')*4)w('haus',3);
+    if(luft>0){soll('bruch',1+Math.floor(p/24),8);soll('holzf',1+Math.floor(p/13),5);soll('saege',1+Math.floor(p/26),4);soll('foerster',Math.ceil(n('holzf')/2),lag('holz')<4?6:3.5);
+      const hu=satt<.8?2:satt<1.6?1.2:.7;soll('fischer',Math.min(6,Math.ceil(p/8)),7*hu);soll('hof',Math.ceil((p-7)/11),6*hu);if(zahl('hof')){soll('muehle',Math.ceil(n('hof')/3),7*hu);soll('baeck',Math.ceil(n('hof')/3),7*hu)}
+      soll('schrein',1+Math.floor(p/36),3.4);soll('bergw',1+Math.floor(p/45),3);if(zahl('bergw'))soll('schmiede',1,4);soll('gasthaus',Math.ceil(p/38),3);soll('markt',Math.ceil(p/30),2.6);soll('kontor',p>34?1+Math.floor(p/70):0,3.2)}
+    soll('lager',Math.floor(p/20),3);soll('brunnen',Math.ceil(p/20),2.4);soll('kirche',1,2.6);soll('leucht',1,2);if(p>=56)soll('dom',1,4);if(lag('bretter')>6){soll('laterne',Math.floor(p/5),1);soll('garten',Math.floor(p/5),1.1)}
+    if(st>=2&&lag('moebel')>=2&&lag('bretter')>5){const k=Object.keys(sd.geb).filter(i=>sd.geb[i].id=='haus'&&W.V[i]<Math.min(4,st)).sort((a,b)=>W.V[a]-W.V[b])[0];if(k&&!liste.some(l=>l[0]=='haus'&&l[1]>8)){sd.w.moebel-=2;ausbau(+k);return}}
+    const hv=W.V[sd.haupt];if(((st>=1&&hv<2)||(st>=3&&hv<3))&&lag('bretter')>=8&&lag('stein')>=4&&!sd.bau[sd.haupt]){sd.w.bretter-=6;sd.w.stein-=3;setzO(sd.haupt,HAUPT,hv+1);melde('Das Haupthaus ist größer geworden')}
+    liste.sort((a,b)=>b[1]-a[1]);for(const[id,s]of liste.slice(0,4)){const k=BT[id].k;if(!holzOk&&k[0]>lag('bretter'))continue;if(k[1]&&!zahl('bruch')&&k[1]>lag('stein'))continue;if(bauPlan(id))return}}
+  const rang=id=>({holzf:9,saege:8,fischer:9,bruch:7,hof:6,muehle:6,baeck:6,foerster:5}[id]||3)*SF[sd.sw[BT[id].s]]**.4;
+  const bauPlan=id=>{const i=platz(id);if(i<0)return false;auftrag(id,i);return true};
+  function ausbau(i){const v=W.V[i];sd.bau[i]={id:'haus',br:2+v,st:1+v,ub:0,us:0,ar:6+v*2,ges:6+v*2+3+2*v,up:v+1,c:W.C[i]};}
+  /* ---------- Siedler ---------- */
+  const aussehen=e=>{if(e.m)leutG.remove(e.m);const f=e.b>=0&&sd.geb[e.b]?BT[sd.geb[e.b].id].f:'#b99a6b';e.m=new THREE.Mesh(geo('p'+f),matt);e.m.castShadow=true;e.m.scale.setScalar(1.15);leutG.add(e.m);e.lm=null;e.lw=''};
+  function dazu(n,i){for(let k=0;k<n&&P()<96;k++){const f=Math.random()<.5,l=f?NF:NM,[x,z]=mitte(i);const e={id:sd.nr++,n:l[Math.random()*l.length|0],f,x:x+Math.random()*.4-.2,z:z+Math.random()*.4-.2,b:-1,ph:'frei',weg:[],t:Math.random()*2,last:'',auf:0};sd.leute.push(e);aussehen(e)}}
+  const hier=e=>ix(...zelleVon(e.x,e.z).map(v=>Math.max(0,Math.min(N-1,v))));
+  const gehZu=(e,ziel,ph,max)=>{const a=hier(e);if(ziel(a)){e.weg=[];e.ph=ph;return true}const p=pfad(a,ziel,max||120);if(!p){e.t=2+Math.random()*2;return false}e.weg=p;e.ph=ph;return true};
+  const zumLager=(e,ph)=>gehZu(e,speicher,ph,1e4),tempo=()=>(sd.w.werkzeug>0?1.25:1)*(.7+sd.froh/250)*sd.meister;
+  const fertigArbeit=()=>{if(sd.w.werkzeug>0&&Math.random()<.02)sd.w.werkzeug--};
+  function denk(e){const b=e.b>=0?sd.geb[e.b]:null;if(e.b>=0&&(!b||b.w!=e.id||b.aus)){if(b&&b.w==e.id)b.w=0;e.b=-1;e.ph=e.last?'frei':'frei';aussehen(e)}
+    if(e.ph=='abgabe'){if(!speicher(hier(e)))return void zumLager(e,'abgabe');if(e.last){sd.w[e.last]=(sd.w[e.last]||0)+(e.menge||1);e.last='';e.menge=0}e.ph=e.b>=0?'heim':'frei';return}
+    if(e.b<0)return frei2(e);const i=e.b,d=BT[b.id],id=b.id;
+    switch(e.ph){
+      case'heim':{
+        if(e.last)return void zumLager(e,'abgabe');
+        if(id=='holzf'){if(lag('holz')>30){e.t=4;return}let z=-1;const ok=gehZu(e,k=>{if(baum(k)&&!sd.res[k]){z=k;return true}},'faell',26);if(ok&&z>=0){e.zi=z;sd.res[z]=e.id}else{e.t=5;b.not='Keine Bäume in der Nähe'}return}
+        if(id=='foerster'){let z=-1;const[x,q]=von2(i);for(let k=0;k<14&&z<0;k++){const a=x+(Math.random()*9-4|0),c=q+(Math.random()*9-4|0);if(!inn(a,c))continue;const n=ix(a,c);if(W.H[n]&&!W.O[n]&&!W.G[n]&&!sd.res[n]&&!umkreis(n,1,festF))z=n}if(z<0){e.t=5;return}if(gehZu(e,k=>k==z,'pflanz',30)){e.zi=z;sd.res[z]=e.id}return}
+        if(id=='fischer'){if(essen()>P()*2.2+20){e.t=5;return}const s=Math.random();gehZu(e,k=>k!=i&&W.H[k]&&!festF(k)&&D.some(d2=>{const[x,z]=von2(k);return inn(x+d2[0],z+d2[1])&&wasserF(ix(x+d2[0],z+d2[1]))})&&hash(k,sd.nr,3)>.3*s,'angel',24);return}
+        if(id=='hof'){const f=Object.keys(sd.feld).filter(k=>sd.feld[k].h==i);const reif=f.find(k=>sd.feld[k].t>=1&&!sd.res[k]);if(reif&&lag('korn')<40){if(gehZu(e,k=>k==+reif,'ernte',30)){e.zi=+reif;sd.res[reif]=e.id}return}
+          if(f.length<5){let z=-1;if(gehZu(e,k=>{const[x,q]=von2(k),[a,c]=von2(i);if(k!=i&&Math.abs(x-a)<3&&Math.abs(q-c)<3&&W.H[k]&&!W.G[k]&&FREI.includes(W.O[k])&&!sd.res[k]&&!sd.bau[k]&&!umkreis(k,1,n=>sd.geb[n]&&n!=i)){z=k;return true}},'saat',14)&&z>=0){e.zi=z;sd.res[z]=e.id;return}}e.t=3;return}
+        if(d.ein||d.verkauf)return void zumLager(e,'hol');
+        return void gehZu(e,k=>k==i,'werk',1e4)}
+      case'hol':{
+        if(d.verkauf){const w=['moebel','werkzeug','bretter','brot','stein','fisch'].find(w=>lag(w)>({moebel:3,werkzeug:4,bretter:22,brot:P()*1.6,stein:26,fisch:P()*2}[w]));if(!w){e.t=4;e.ph='heim';b.not='Nichts übrig zum Verkaufen';return}sd.w[w]--;e.last=w;e.wert=(w=='moebel'||w=='werkzeug'?3:1)*d.verkauf}
+        else{const aus=d.aus&&d.aus[0];if(aus&&lag(aus)>({bretter:40,moebel:14,werkzeug:10}[aus]||60)){e.t=5;e.ph='heim';b.not='Lager ist voll genug';return}
+          for(const w in d.ein)if(lag(w)<d.ein[w]+(id=='schrein'?8:id=='gasthaus'?P()*.5:0)){e.t=3;e.ph='heim';b.not='Wartet auf '+WAREN[w][0];return}for(const w in d.ein)sd.w[w]-=d.ein[w];e.last=Object.keys(d.ein)[0]}
+        b.not='';gehZu(e,k=>k==i,'werk',1e4);return}
+      case'werk':e.last='';e.t=d.t*(id=='saege'&&D.some(q=>{const[x,z]=von2(i);return inn(x+q[0],z+q[1])&&wasserF(ix(x+q[0],z+q[1]))})?.7:1);e.ph='werk2';e.ar=1;return;
+      case'werk2':e.ar=0;fertigArbeit();b.n=(b.n||0)+1;if(d.verkauf){e.last='gold';e.menge=e.wert||1}else if(d.aus){e.last=d.aus[0];e.menge=d.aus[1]}else if(id=='gasthaus')sd.fest=Math.min(20,(sd.fest||0)+3);e.ph=e.last?'abgabe':'heim';if(e.last)zumLager(e,'abgabe');return;
+      case'faell':if(!baum(e.zi)){delete sd.res[e.zi];e.ph='heim';return}e.t=d.t;e.ph='faell2';e.ar=1;return;
+      case'faell2':e.ar=0;delete sd.res[e.zi];if(baum(e.zi)){setzO(e.zi,0);if(!still()&&Math.random()<.4)plopp(120,.12);e.last='holz';e.menge=1;b.not='';fertigArbeit();b.n=(b.n||0)+1;zumLager(e,'abgabe')}else e.ph='heim';return;
+      case'pflanz':e.t=d.t;e.ph='pflanz2';e.ar=1;return;
+      case'pflanz2':e.ar=0;delete sd.res[e.zi];if(W.H[e.zi]&&!W.O[e.zi]&&!W.G[e.zi]){setzO(e.zi,SETZL);sd.setz[e.zi]=0;b.n=(b.n||0)+1}e.ph='heim';e.t=2;return;
+      case'angel':e.t=d.t;e.ph='angel2';e.ar=1;return;
+      case'angel2':e.ar=0;e.last='fisch';e.menge=2;b.n=(b.n||0)+1;fertigArbeit();zumLager(e,'abgabe');return;
+      case'saat':e.t=d.t;e.ph='saat2';e.ar=1;return;
+      case'saat2':{e.ar=0;delete sd.res[e.zi];const k=e.zi;if(W.H[k]&&!W.G[k]&&FREI.includes(W.O[k])&&!sd.bau[k]){delete sd.setz[k];W.O[k]=0;W.G[k]=3;W.R[k]=1;sd.feld[k]={t:0,h:i};markier(...von2(k))}e.ph='heim';return}
+      case'ernte':e.t=d.t;e.ph='ernte2';e.ar=1;return;
+      case'ernte2':{e.ar=0;delete sd.res[e.zi];const f=sd.feld[e.zi];if(f){f.t=0;W.R[e.zi]=1;markier(...von2(e.zi));e.last='korn';e.menge=2;b.n=(b.n||0)+1;fertigArbeit();zumLager(e,'abgabe')}else e.ph='heim';return}
+      default:e.ph='heim'}}
+  /* Wer keine feste Arbeit hat, trägt Material und baut */
+  function frei2(e){const s=e.auf?sd.bau[e.auf]:null;if(e.auf&&!s){e.auf=0;if(e.last)return void zumLager(e,'abgabe');e.ph='frei'}
+    if(e.ph=='nimm'){if(!s||!speicher(hier(e))){e.ph='frei';e.auf=0;return}const w=e.wa;if(lag(w)<1){if(w=='bretter')s.ub--;else s.us--;e.auf=0;e.ph='frei';e.t=1.5;return}sd.w[w]--;e.last=w;e.menge=1;if(!gehZu(e,k=>k==e.auf,'bring',1e4)){sd.w[w]++;e.last='';if(w=='bretter')s.ub--;else s.us--;e.auf=0;e.ph='frei'}return}
+    if(e.ph=='bring'){if(e.last=='bretter'){s.br--;s.ub--}else{s.st--;s.us--}e.last='';e.auf=0;e.ph='frei';stand2(s,e);return}
+    if(e.ph=='hammer'){e.t=1.3;e.ph='hammer2';e.ar=1;return}
+    if(e.ph=='hammer2'){e.ar=0;const i=e.auf;s.ar--;if(s.ar<=0&&s.br<=0&&s.st<=0){e.auf=0;e.ph='frei';fertig(i)}else if(s.ar>s.br+s.st){e.ph='hammer';stand2(s,e)}else{e.auf=0;e.ph='frei';stand2(s,e)}return}
+    if(e.last)return void zumLager(e,'abgabe');
+    const l=Object.keys(sd.bau).sort((a,b)=>(sd.bau[b].wu?1:0)-(sd.bau[a].wu?1:0));
+    for(const i of l){const b=sd.bau[i];if(b.br-b.ub>0&&lag('bretter')>0){b.ub++;e.wa='bretter';e.auf=+i;if(!zumLager(e,'nimm')){b.ub--;e.auf=0}return}if(b.st-b.us>0&&lag('stein')>0){b.us++;e.wa='stein';e.auf=+i;if(!zumLager(e,'nimm')){b.us--;e.auf=0}return}}
+    for(const i of l){const b=sd.bau[i];if(b.ar>b.br+b.st&&sd.leute.filter(q=>q.auf==+i&&q.ph.startsWith('hammer')).length<3){e.auf=+i;if(!gehZu(e,k=>k==+i,'hammer',1e4))e.auf=0;return}}
+    e.t=2+Math.random()*4;if(Math.random()<.6){const r=Math.random();gehZu(e,k=>strasse(W.G[k])&&hash(k,e.id,Math.floor(sd.zeit))>.86+r*.1,'frei',18)}else e.ph='frei'}
+  const stand2=(s,e)=>{for(const i in sd.bau)if(sd.bau[i]==s&&!s.up){const f=1-(s.br+s.st+s.ar)/s.ges,v=1+Math.min(3,Math.floor(f*4));if(W.V[i]!=v){W.V[i]=v;markier(...von2(+i))}}};
+  function gang(e,dt){const k=e.weg[0];let[x,z]=mitte(k);if(e.weg.length==1&&festF(k)){const v=e.vor??hier(e),[a,b]=mitte(v);x=a+(x-a)*.42;z=b+(z-b)*.42}else{x+=((e.id*7)%5-2)*.07;z+=((e.id*3)%5-2)*.07}const dx=x-e.x,dz=z-e.z,l=Math.hypot(dx,dz),c=hier(e),v=(strasse(W.G[c])||W.O[c]==BRUECKE?1.55:1.05)*(e.last?.88:1)*dt;if(l>.02)e.ry=Math.atan2(dx,dz);if(l<=v){e.x=x;e.z=z;e.vor=k;e.weg.shift();if(!e.weg.length)e.an=k}else{e.x+=dx/l*v;e.z+=dz/l*v}}
+  /* Ankunft zählt für das Zielfeld, auch wenn der Siedler davor stehen bleibt */
+  function takt(dt){sd.zeit+=dt;const p=P();
+    for(const e of sd.leute.slice()){if(e.weg.length){gang(e,dt);continue}if(e.t>0){e.t-=dt*(e.ar?tempo():1);continue}if(e.an!==undefined&&e.an!==null&&festF(e.an)){const x=e.x,z=e.z,[a,b]=mitte(e.an);e.x=a;e.z=b;const an=e.an;e.an=null;denk(e);if(!e.weg.length){e.x=x;e.z=z;e.an=an}else{e.x=x;e.z=z}}else{e.an=null;denk(e)}}
+    for(const i in sd.setz){sd.setz[i]+=dt/75;if(sd.setz[i]>=1){delete sd.setz[i];if(W.O[i]==SETZL)setzO(+i,hash(+i,3)>.5?TANNE:BAUM)}}
+    for(const i in sd.feld){const f=sd.feld[i];if(W.G[i]!=3||!sd.geb[f.h]){delete sd.feld[i];continue}const a=f.t;f.t=Math.min(1,f.t+dt/48);const s=t=>t<.4?1:t<1?2:0;if(s(a)!=s(f.t)){W.R[i]=s(f.t);markier(...von2(+i))}}
+    sd.hunger+=dt*p/88;while(sd.hunger>=1){sd.hunger--;if(lag('brot')>0&&(lag('brot')>=lag('fisch')||Math.random()<.4))sd.w.brot--;else if(lag('fisch')>0)sd.w.fisch--;else if(lag('brot')>0)sd.w.brot--;else sd.not=Math.min(40,sd.not+1.5)}if(essen()>0)sd.not=Math.max(0,sd.not-dt*.6);
+    sd.fest=Math.max(0,(sd.fest||0)-dt*.05);sd.treib+=dt;if(sd.treib>14){sd.treib=0;if(lag('bretter')+lag('holz')<2)sd.w.bretter++}
+    if((sd.tp-=dt)<0){sd.tp=2.2;planen();if(sd.stufe>=3&&lag('stein')>24){const l=[];for(let i=0;i<M;i++)if(W.G[i]==1&&!sd.bau[i])l.push(i);if(l.length){pfad(sd.haupt,null,1e6);l.sort((a,b)=>kost[a]-kost[b]);for(const i of l.slice(0,3)){W.G[i]=4;markier(...von2(i))}sd.w.stein--}}
+      let fz=46+Math.min(14,essen()/p*5)-sd.not+Math.min(10,sd.fest)+(p>betten()?-14:4);const c={};for(const i in sd.geb){const g=sd.geb[i],f=BT[g.id].froh;if(f){c[g.id]=(c[g.id]||0)+1;fz+=f/Math.max(1,p/22)*(c[g.id]<4?1:.3)}if(g.id=='haus')fz+=(W.V[i]-1)*.7}sd.froh+=(Math.max(5,Math.min(100,fz+sd.stimm))-sd.froh)*.06;sd.stimm*=.985;
+      const f=STUFE.findIndex((s,i)=>i&&p<s[1])-1,ns=f<0?STUFE.length-1:f;if(ns>sd.stufe){sd.stufe=ns;melde('Aus deiner Siedlung wird: '+STUFE[ns][0]+'!');if(!still()){glocke();for(let i=0;i<4;i++)setTimeout(()=>sd&&rakete(...von2(sd.haupt)),i*450)}}}
+    if(p<betten()&&p<96&&essen()>p*.5&&sd.froh>38){sd.wachs+=dt*(.5+sd.froh/100)*SF[sd.sw.wohnen]**.35;if(sd.wachs>34){sd.wachs=0;dazu(1,sd.haupt);neues(sd.leute[sd.leute.length-1].n+' gehört jetzt zur Siedlung')}}
+    if(sd.froh<16&&p>5&&Math.random()<dt/45){const e=sd.leute.find(e=>e.b<0&&!e.last&&!e.auf);if(e){weg2(e);melde(e.n+' war unzufrieden und ist fortgezogen')}}
+    sd.schiff=Math.max(0,sd.schiff-dt*(zahl('leucht')?1.6:1));if(!sd.frage&&(sd.ev-=dt)<0){sd.ev=95+Math.random()*60;const l=FRAGEN.map((f,i)=>i).filter(i=>i!=sd.lf&&FRAGEN[i].wenn());if(l.length){sd.frage={i:l[Math.random()*l.length|0],t:70};sd.lf=sd.frage.i;if(!still()){plopp(440,.4);karteZeig()}}}
+    if(sd.frage&&(sd.frage.t-=dt)<0){const f=FRAGEN[sd.frage.i];sd.frage=null;f.a[1][1]();neues('Die Siedler haben selbst entschieden: '+f.a[1][0]);if(!still())karteZeig()}}
+  const weg2=e=>{if(e.b>=0&&sd.geb[e.b])sd.geb[e.b].w=0;leutG.remove(e.m);sd.leute.splice(sd.leute.indexOf(e),1)};
+  const gib=(w,n)=>sd.w[w]=Math.max(0,lag(w)+n),freu=n=>sd.stimm=Math.max(-30,Math.min(40,sd.stimm+n));
+  const FRAGEN=[
+    {t:'Ein Händlerschiff legt an',x:'Der Kapitän bietet 8 Stein und 2 Werkzeuge für 10 Bretter.',wenn:()=>lag('bretter')>=10,a:[['Tauschen',()=>{gib('bretter',-10);gib('stein',8);gib('werkzeug',2)}],['Ablehnen',()=>{}]]},
+    {t:'Schiffbrüchige am Strand',x:'Zwei Leute bitten um Aufnahme. Sie bringen nichts mit außer Hunger.',wenn:()=>P()>7&&P()<90,a:[['Aufnehmen',()=>{dazu(2,sd.haupt);freu(3)}],['Heimfahrt bezahlen lassen (+5 Gold)',()=>gib('gold',5)]]},
+    {t:'Die Leute wünschen sich ein Fest',x:'Es kostet 8 Essen, hebt aber die Stimmung für lange Zeit.',wenn:()=>essen()>=16&&P()>8,a:[['Fest feiern',()=>{for(let i=0;i<8;i++)if(lag('brot'))gib('brot',-1);else gib('fisch',-1);freu(24);if(!still())for(let i=0;i<5;i++)setTimeout(()=>sd&&rakete(...von2(sd.haupt)),i*300)}],['Lieber arbeiten',()=>freu(-4)]]},
+    {t:'Ein Sturm hat Dächer beschädigt',x:'Mit 5 Brettern ist alles schnell geflickt.',wenn:()=>zahl('haus')>1&&lag('bretter')>=5,a:[['Reparieren',()=>{gib('bretter',-5);freu(4)}],['Später',()=>freu(-10)]]},
+    {t:'Eine Goldader im Fels',x:'Schnell graben bringt Gold, macht aber Lärm und Dreck.',wenn:()=>zahl('bruch')>0&&P()>14,a:[['Graben (+10 Gold)',()=>{gib('gold',10);freu(-9)}],['Den Berg in Ruhe lassen',()=>freu(7)]]},
+    {t:'Ein Geselle will seinen Meister machen',x:'Für 6 Gold bildet er danach die anderen aus. Alle arbeiten dauerhaft etwas schneller.',wenn:()=>lag('gold')>=6&&sd.meister<1.4,a:[['Meisterschule bezahlen',()=>{gib('gold',-6);sd.meister+=.08;freu(3)}],['Noch nicht',()=>{}]]},
+    {t:'Der Wald lichtet sich',x:'Sollen alle mit anpacken und aufforsten, oder wird noch schnell Holz gemacht?',wenn:()=>zahl('holzf')>0,a:[['Aufforsten',()=>{let n=0;for(let k=0;k<500&&n<12;k++){const i=Math.random()*M|0;if(W.H[i]&&!W.O[i]&&!W.G[i]&&!umkreis(i,1,festF)){setzO(i,SETZL);sd.setz[i]=0;n++}}}],['Holz machen (+8 Holz)',()=>gib('holz',8)]]},
+    {t:'Herrenlose Schafe',x:'Ein paar Schafe stehen am Waldrand.',wenn:()=>P()>9,a:[['Behalten',()=>{let n=0;for(let k=0;k<400&&n<3;k++){const i=Math.random()*M|0;if(W.H[i]&&!W.O[i]&&!W.G[i]&&umkreis(i,4,n=>W.O[n]==HAUS)){setzO(i,SCHAF);n++}}freu(6)}],['Verkaufen (+4 Gold)',()=>gib('gold',4)]]}];
+  /* ---------- Insel, Start, Speichern ---------- */
+  function insel(){const w=neu(),a=W;W=w;const s=Math.random()*999|0,bw=Math.random()*6.283,bx=23.5+Math.cos(bw)*8,bz=23.5+Math.sin(bw)*8;for(let z=0;z<N;z++)for(let x=0;x<N;x++){const i=ix(x,z),d=Math.hypot(x-23.5,z-23.5)+(noise(x*.13,z*.13,s)-.5)*13+(noise(x*.35,z*.35,s+1)-.5)*4,b=Math.hypot(x-bx,z-bz)+(noise(x*.3,z*.3,s+2)-.5)*4;let h=d<18.3?1:0;if(h&&d<16.5)h=Math.max(1,Math.min(7,Math.round(1+(7.4-b)*.95)));w.H[i]=h;w.V[i]=0;if(h==1&&d>16.9)w.G[i]=2}
+    for(let k=0;k<3;k++)for(let i=0;i<M;i++){const x=i%N,z=i/N|0;const m=Math.min(...D.map(d=>inn(x+d[0],z+d[1])&&w.H[ix(x+d[0],z+d[1])]||9));if(w.H[i]>m+1&&m<9)w.H[i]=m+1}
+    for(let z=0;z<N;z++)for(let x=0;x<N;x++){const i=ix(x,z);if(!w.H[i]){if(hash(x,z,s)>.993)w.O[i]=ENTE;continue}if(w.G[i])continue;const f=noise(x*.24,z*.24,s+3),q=hash(x,z,s+4);if(f>.47&&q>.22&&w.H[i]<6){w.O[i]=w.H[i]>1||f>.7?TANNE:BAUM;w.V[i]=1}else if(q>.965||(w.H[i]>=2&&q>.86)){w.O[i]=FELS;w.V[i]=1}else if(q<.035){w.O[i]=BLUMEN;w.V[i]=1}}
+    W=a;return w}
+  function gruenden(i){let b=-1,bs=1e9;for(let k=0;k<M;k++){if(!W.H[k]||W.H[k]>2)continue;const f=umkreis(k,2,n=>W.H[n]&&W.O[n]!=FELS&&Math.abs(W.H[n]-W.H[k])<2),[x,z]=von2(k),[a,c]=von2(i),d=Math.hypot(x-a,z-c)+(24-f)*.8;if(f>17&&d<bs){bs=d;b=k}}if(b<0||bs>14)return sag('Hier ist zu wenig Platz. Such eine flachere Stelle.');
+    raum(...von2(b),1,k=>{if(FREI.includes(W.O[k])||W.O[k]==FELS)W.O[k]=0});sd.haupt=b;setzO(b,HAUPT,1);const[x,z]=von2(b);const l=D.map(d=>[x+d[0],z+d[1]]).find(c=>get('H',...c)==W.H[b])||[x,z+1];W.G[ix(...l)]=1;const f=[[2,1],[1,2],[-2,1],[1,-2]].map(d=>[x+d[0],z+d[1]]).find(c=>get('H',...c)&&FREI.includes(get('O',...c)));if(f)setzO(ix(...f),FEUER);
+    let s=-1,sw=1e9;for(let k=0;k<M;k++)if(!W.H[k]&&!W.O[k]){const[a,c]=von2(k),q=Math.hypot(a-x,c-z);if(q<sw&&umkreis(k,1,wasserF)>4){sw=q;s=k}}if(s>=0)setzO(s,KOGGE);dazu(7,b);[blick.x,blick.z]=mitte(b);blick.d=Math.min(blick.d,innerWidth<innerHeight?30:24);sd.neu=0;melde('Deine Siedler sind gelandet. Jetzt läuft es von selbst.');glocke();oberf();karteZeig()}
+  const frisch=()=>({v:1,id:Math.random()*999|0,neu:1,haupt:-1,nr:1,zeit:0,w:{holz:4,bretter:16,stein:9,fisch:18,brot:12,werkzeug:2,korn:0,mehl:0,eisen:0,moebel:0,gold:0},leute:[],geb:{},bau:{},feld:{},setz:{},res:{},sw:{nahrung:1,wohnen:1,handwerk:1,handel:1,schoen:1},froh:60,not:0,stimm:6,fest:0,hunger:0,treib:0,tp:1,wachs:0,stufe:0,schiff:90,ev:80,meister:1,log:[],tempo:1,uhr:0});
+  const siedSichern=()=>{if(!sd)return;const l=sd.leute.map(({m,lm,weg,...e})=>e);merk('flusshausen.siedler',JSON.stringify({code:packen(W),t:Date.now(),sd:{...sd,leute:l}}))};
+  const siedLaden=()=>{try{const s=JSON.parse(lies('flusshausen.siedler')),w=entpacken(s.code);if(!w||!s.sd)return null;const d={...frisch(),...s.sd};d.res={};for(const i in d.bau){d.bau[i].ub=0;d.bau[i].us=0}for(const e of d.leute){if(e.last)d.w[e.last]=(d.w[e.last]||0)+(e.menge||1);Object.assign(e,{last:'',menge:0,weg:[],auf:0,t:Math.random()*2,ph:e.b>=0?'heim':'frei',ar:0,an:null})}return{w,d,weg:(Date.now()-s.t)/1000}}catch{return null}};
+  function siedAn(neuI){if(krieg)frieden();if(geh)gehen(false);if(!sd){freiCode=packen(W);merk('flusshausen.stadt',freiCode)}else leutG.clear();const l=neuI?null:siedLaden();zur=[];vor=[];if(l){W=l.w;sd=l.d;sd.leute.forEach(aussehen);nachhol=sd.neu?0:Math.min(1200,l.weg>25?l.weg:0);if(nachhol)sd.vorher={p:P(),h:Object.keys(sd.geb).length,min:Math.round(l.weg/60)}}else{W=insel();sd=frisch();nachhol=0}
+    merk('flusshausen.modus','s');document.body.classList.add('siedler');wunsch='';karte=null;alles();if(sd.haupt>=0)[blick.x,blick.z]=mitte(sd.haupt);else{blick.x=blick.z=0;blick.d=innerWidth<innerHeight?72:52}oberf();karteZeig();groesse();if(sd.neu)sag('Tippe auf die Insel: Wo sollen deine Siedler an Land gehen?')}
+  function siedAus(){if(!sd)return;if(geh)gehen(false);siedSichern();clearTimeout(sp);leutG.clear();sd=null;merk('flusshausen.modus','f');document.body.classList.remove('siedler');W=entpacken(freiCode)||entpacken(lies('flusshausen.stadt'))||landschaft('dorf');zur=[];vor=[];alles();knopf();zeig()}
+  /* ---------- Antippen ---------- */
+  function siedTipp(px,py){const c=zelle(px,py);if(sd.neu)return c?gruenden(ix(...c)):sag('Tippe auf die Insel');
+    if(wunsch){if(!c)return;const i=ix(...c),g=geht(wunsch,i);if(g)return sag(g);if(!pfad(sd.haupt,k=>k==i,1e4))return sag('Da kommen die Siedler nicht hin');auftrag(wunsch,i,true);neues('Dein Wunsch: '+BT[wunsch].n);sag(BT[wunsch].n+' wird als Nächstes gebaut');wunsch='';oberf();return}
+    let e=null,ed=26;const v=new THREE.Vector3();for(const q of sd.leute){v.copy(q.m.position);v.y+=.2;v.project(cam);const d=Math.hypot((v.x+1)/2*innerWidth-px,(1-v.y)/2*innerHeight-py);if(d<ed){ed=d;e=q}}
+    const i=c?ix(...c):-1,o=i>=0?W.O[i]:0;if(i>=0&&(sd.geb[i]||sd.bau[i]||i==sd.haupt)&&(!e||ed>13))karte={g:i};else if(e)karte={e:e.id};else if(i>=0&&o==TEIL){const b=besitzer(...c);karte=b?{g:ix(...b)}:null}else karte=null;karteZeig()}
+  const tat=e=>{const d=e.b>=0&&sd.geb[e.b]?BT[sd.geb[e.b].id]:null;if(e.last)return'trägt '+WAREN[e.last][0];if(e.ar)return d?'arbeitet gerade':'baut';if(e.weg.length)return'ist unterwegs';const n=d&&sd.geb[e.b].not;return d?(n?n[0].toLowerCase()+n.slice(1):'macht kurz Pause'):'wartet auf Arbeit'};
+  function karteZeig(){const k=$('skarte');let h='';if(sd&&sd.frage){const f=FRAGEN[sd.frage.i];h=`<b>${f.t}</b><p>${f.x}</p><div class="kr">${f.a.map((a,i)=>`<button class="kn ${i?'hell':''}" data-antw="${i}">${a[0]}</button>`).join('')}</div>`}
+    else if(sd&&karte){if(karte.e){const e=sd.leute.find(e=>e.id==karte.e);if(e){const d=e.b>=0&&sd.geb[e.b]?BT[sd.geb[e.b].id]:null;h=`<b>${e.n}</b><p>${d?d.j[e.f?1:0]:e.f?'Helferin auf dem Bau':'Helfer auf dem Bau'}, ${tat(e)}.</p>`}}
+      else{const i=karte.g,b=sd.bau[i],g=sd.geb[i];if(i==sd.haupt)h=`<b>Haupthaus</b><p>Hier lagern die Waren. ${STUFE[sd.stufe][0]} mit ${P()} Siedlern.</p>`;else if(b)h=`<b>${b.up?'Ausbau: Wohnhaus':'Baustelle: '+BT[b.id].n}</b><p>${b.br+b.st>0?`Fehlt noch: ${[b.br>0&&b.br+' Bretter',b.st>0&&b.st+' Stein'].filter(Boolean).join(', ')}.`:'Material ist da, es wird gebaut.'}</p>${b.up?'':`<div class="kr"><button class="kn hell" data-weg="${i}">Abbrechen</button></div>`}`;
+        else if(g){const d=BT[g.id],w=g.w&&sd.leute.find(e=>e.id==g.w);h=`<b>${d.n}</b><p>${d.hilf}${d.j?' '+(g.aus?'Hier ruht die Arbeit.':w?`${w.n} arbeitet hier${g.not?': '+g.not.toLowerCase().replace(/^wartet auf (.)/,(m,c)=>'wartet auf '+c.toUpperCase()):''}.`:'Noch niemand arbeitet hier.'):''}${g.id=='haus'?` Stufe ${W.V[i]}, ${2+W.V[i]*2} Plätze.`:''}${g.n?` Bisher ${g.n}-mal gearbeitet.`:''}</p><div class="kr">${d.j?`<button class="kn hell" data-ruh="${i}">${g.aus?'Weiterarbeiten':'Ruhen lassen'}</button>`:''}${g.id=='haus'&&W.V[i]<5?`<button class="kn" data-ausb="${i}">Ausbauen</button>`:''}<button class="kn hell" data-weg="${i}">Abreißen</button></div>`}}
+      if(h)h+='<button class="xx" data-x="1" aria-label="Schließen">×</button>'}
+    if(k.dataset.h!==h){k.dataset.h=h;k.innerHTML=h}k.style.display=h?'block':'none'}
+  $('skarte').onclick=e=>{const b=e.target.closest('button');if(!b||!sd)return;const d=b.dataset;if(d.x)karte=null;if(d.antw&&sd.frage){const f=FRAGEN[sd.frage.i];sd.frage=null;f.a[+d.antw][1]();neues(f.t+': '+f.a[+d.antw][0]);plopp(480)}if(d.ruh){const g=sd.geb[d.ruh];g.aus=!g.aus;g.not=''}
+    if(d.ausb&&sd.geb[d.ausb]&&!sd.bau[d.ausb]){const m=W.V[d.ausb]>1?2:0;if(lag('moebel')<m)sag('Dafür braucht es 2 Möbel aus der Schreinerei');else{gib('moebel',-m);ausbau(+d.ausb);sd.bau[d.ausb].wu=true;sag('Das Haus wird ausgebaut')}}
+    if(d.weg){const i=+d.weg,g=sd.geb[i],q=sd.bau[i];if(q){gib('bretter',BT[q.id].k[0]-q.br);gib('stein',BT[q.id].k[1]-q.st);delete sd.bau[i]}if(g){if(g.id=='dom')raeum(...von2(i));delete sd.geb[i];gib('bretter',Math.floor(BT[g.id].k[0]/2))}W.R[i]=0;setzO(i,0);karte=null;plopp(180)}karteZeig();oberf()};
+  /* ---------- Oberfläche ---------- */
+  function oberf(){if(!sd)return;const w=sd.w,mehr=['korn','mehl','eisen','werkzeug','moebel','gold'].filter(k=>w[k]>0||k=='gold'&&sd.stufe>1);
+    $('waren').innerHTML=sd.neu?'':['holz','bretter','stein','fisch','brot',...mehr].map(k=>`<span title="${WAREN[k][0]}"><i style="background:${WAREN[k][1]}"></i>${WAREN[k][0]} <b>${Math.floor(w[k])}</b></span>`).join('');
+    $('leute').textContent=sd.neu?'Neue Insel':`${STUFE[sd.stufe][0]}, ${P()} Siedler`;
+    $('stabs').innerHTML=[['lenken','Lenken'],['bau','Bauwunsch'],['volk','Siedler'],['dorf','Dorf']].map(([k,n])=>`<button data-t="${k}" aria-pressed="${sTab==k}">${n}</button>`).join('')+`<button data-tempo="1" class="tp" aria-label="Geschwindigkeit">${sd.tempo?sd.tempo+'×':'Pause'}</button>`;
+    let h='';if(sd.neu)h='<p>Tippe auf die Insel, dort gehen sieben Siedler an Land. Gut ist ein flacher Platz mit Wald, Wasser und Felsen in der Nähe.</p><div class="kr"><button class="kn hell" data-neu="1">Andere Insel</button></div>';
+    else if(sTab=='lenken')h='<p>Worum sollen sich die Siedler vor allem kümmern?</p><div class="sw">'+Object.keys(SW).map(k=>`<button data-sw="${k}" class="l${sd.sw[k]}"><span>${SW[k]}</span><b>${SL[sd.sw[k]]}</b></button>`).join('')+'</div>';
+    else if(sTab=='bau'){const d=wunsch&&BT[wunsch];h=`<p>${d?`<b>${d.n}:</b> ${d.hilf} Tippe jetzt auf den Platz.`:'Such etwas aus und tippe auf den Platz. Deine Wünsche werden zuerst gebaut.'}</p><div class="sb"></div>`}
+    else if(sTab=='volk'){const r={};for(const e of sd.leute){const n=e.b>=0&&sd.geb[e.b]?BT[sd.geb[e.b].id].j[0]:'Helfer';r[n]=(r[n]||0)+1}h=`<div class="balk"><span>Zufriedenheit</span><i><u style="width:${sd.froh}%;background:${sd.froh<35?'#c5372c':sd.froh<55?'#e3a81f':'#6a9c46'}"></u></i><span>${P()} von ${betten()} Plätzen</span></div><div class="kr"><button class="kn" data-schiff="1" ${sd.schiff>0&&w.gold<15?'disabled':''}>${sd.schiff>0?`Schiff kommt in ${Math.ceil(sd.schiff)} s${w.gold>=15?' (für 15 Gold sofort)':''}`:'Schiff mit 3 neuen Siedlern rufen'}</button></div><p>${Object.entries(r).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`${c} ${n}`).join(' · ')}</p>`}
+    else{const nx=STUFE[sd.stufe+1],l=Object.values(sd.bau);h=`<p><b>${nx?`Nächstes Ziel: ${nx[0]} mit ${nx[1]} Siedlern`:'Deine Insel blüht. Höher geht es nicht!'}</b></p><p>${l.length?'Im Bau: '+l.map(b=>b.up?'Hausausbau':BT[b.id].n).join(', '):'Gerade wird nichts gebaut'}</p><ul>${sd.log.slice(0,4).map(t=>`<li>${t}</li>`).join('')}</ul>`}
+    const c=$('sinh');if(c.dataset.h!==h){const s=c.querySelector('.sb')?.scrollLeft;c.dataset.h=h;c.innerHTML=h;const b=c.querySelector('.sb');if(b){for(const k in BT){const d=BT[k],t=document.createElement('button');t.className='w';t.dataset.wu=k;t.disabled=(d.ab||0)>sd.stufe;t.setAttribute('aria-pressed',wunsch==k);const v=document.createElement('canvas');v.width=v.height=120;v.getContext('2d').drawImage(bilder[Object.keys(OB).find(q=>OB[q]==d.o)],0,0);const p=document.createElement('small');p.textContent=t.disabled?'ab '+STUFE[d.ab][0]:d.k[0]+' Br.'+(d.k[1]?' '+d.k[1]+' St.':'');t.append(v,d.n,p);b.append(t)}b.scrollLeft=s||0}groesse()}}
+  $('sunten').onclick=e=>{const b=e.target.closest('button');if(!b||!sd)return;const d=b.dataset;if(d.t){sTab=d.t;wunsch=''}if(d.tempo)sd.tempo=sd.tempo==0?1:sd.tempo==1?2:sd.tempo==2?4:0;if(d.sw){sd.sw[d.sw]=(sd.sw[d.sw]+1)%3;plopp(300+sd.sw[d.sw]*90)}if(d.wu)wunsch=wunsch==d.wu?'':d.wu;if(d.neu){W=insel();sd.id=Math.random()*999|0;alles()}
+    if(d.schiff){if(sd.schiff>0){if(lag('gold')<15)return;gib('gold',-15)}sd.schiff=150;let s=-1;for(let k=0;k<M;k++)if(W.O[k]==KOGGE)s=k;let ort=sd.haupt;if(s>=0){const p=[];for(const q of D){const[x,z]=von2(s);p.push([x+q[0],z+q[1]])}let bd=1e9;for(let k=0;k<M;k++)if(W.H[k]&&!festF(k)){const[a,c]=von2(k),[x,z]=von2(s),q=Math.hypot(a-x,c-z);if(q<bd){bd=q;ort=k}}}if(ort!=sd.haupt&&!pfad(ort,k=>k==sd.haupt,1e4))ort=sd.haupt;dazu(3,ort);melde('Drei neue Siedler sind angekommen');glocke()}oberf()};
+  $('zuinsel').onclick=()=>{siedAn(false)};$('sfrei').onclick=()=>{$('dlg').close();siedAus()};let sNeu=0;$('sneu').onclick=()=>{if(!sNeu){sNeu=1;$('sneu').textContent='Wirklich neu anfangen?';return}sNeu=0;$('sneu').textContent='Neue Insel';$('dlg').close();siedAn(true)};
+  function siedlerBild(dt){if(!sd)return;
+    if(nachhol>0){const t=performance.now();let n=0;while(nachhol>0&&performance.now()-t<45&&n++<400){const s=Math.min(.25,nachhol);nachhol-=s;takt(s)}if(nachhol<.01){nachhol=0;const v=sd.vorher;if(v)sag(`Du warst ${v.min<60?v.min+' Minuten':Math.round(v.min/60)+' Stunden'} weg. Deine Siedler haben weitergearbeitet: ${Math.max(0,Object.keys(sd.geb).length-v.h)} neue Gebäude, ${Math.max(0,P()-v.p)} neue Leute.`);oberf();karteZeig()}else{hin.textContent='Deine Siedler haben weitergearbeitet …';hin.classList.add('an')}}
+    else if(!sd.neu&&sd.tempo){sAkku+=dt*sd.tempo;let n=0;while(sAkku>.1&&n++<6){sAkku-=.1;takt(.1)}if(n>=6)sAkku=0;sd.uhr+=dt*sd.tempo;if(sd.uhr>70){sd.uhr=0;zeitSetz((zeit+1)%4,true)}}
+    const s=performance.now()/1000;for(const e of sd.leute){const m=e.m,c=hier(e),y=hoehe(...von2(c));e.y=e.y===undefined?y:e.y+(y-e.y)*Math.min(1,dt*9);const g=e.weg.length&&sd.tempo,b=e.ar&&sd.tempo;m.position.set(e.x,e.y+(g?Math.abs(Math.sin(s*9+e.id))*.025:0),e.z);let r=(e.ry||0)-m.rotation.y;r=((r+Math.PI)%6.2832+6.2832)%6.2832-Math.PI;m.rotation.y+=r*Math.min(1,dt*10);m.rotation.x=b?Math.abs(Math.sin(s*5+e.id))*.3:0;
+      const lw=e.last||'';if(e.lw!==lw){if(e.lm)m.remove(e.lm);e.lm=null;e.lw=lw;if(lw){e.lm=new THREE.Mesh(geo('c'+WAREN[lw][1]+(lw=='holz'||lw=='bretter'?'l':'')),matt);m.add(e.lm)}}}
+    if((sUI-=dt)<0){sUI=.5;oberf();if(karte&&!sd.frage)karteZeig()}if((sSave-=dt)<0&&!nachhol){sSave=8;siedSichern()}}
+
+  if(lies('flusshausen.modus')=='s')siedAn(false);
   /* Lauf */
   let alt=performance.now();alles();
   const bild=t=>{requestAnimationFrame(bild);const dt=Math.min(.05,(t-alt)/1000);alt=t;neubau();
     if(ueber<1){ueber=Math.min(1,ueber+dt*(ruhig?99:1.1));licht(zeit,ueber)}
     if(dw){const s=ruhig?dw:dw*Math.min(1,dt*9);blick.w+=s;dw=Math.abs(dw-s)<.001?0:dw-s}
     if(dz!=1){const s=ruhig?dz:Math.pow(dz,Math.min(1,dt*9));blick.d*=s;dz/=s;if(Math.abs(dz-1)<.002)dz=1}
-    if(krieg)kampf(dt);if(geh)gehSchritt(dt);else kam();wetterLauf(dt,t);for(let i=fliegt.length;i--;)if(fliegt[i](dt))fliegt.splice(i,1);if(puls>0){puls=Math.max(0,puls-dt*3);ring.material.opacity=puls*.8}
+    siedlerBild(dt);if(krieg)kampf(dt);if(geh)gehSchritt(dt);else kam();wetterLauf(dt,t);for(let i=fliegt.length;i--;)if(fliegt[i](dt))fliegt.splice(i,1);if(puls>0){puls=Math.max(0,puls-dt*3);ring.material.opacity=puls*.8}
     uT.value=ruhig?0:t/1000%1000;
     if(!ruhig){const s=t/1000;for(const m of beweg.children){const u=m.userData;
       if(u.t=='spin')m.rotation.z=s*u.sp;else if(u.t=='hupf'){m.position.y=u.y+Math.max(0,Math.sin(s*2.4+u.q*20))*.03;m.rotation.y=u.q*6.28+Math.sin(s*.3+u.q*9)*.8}
